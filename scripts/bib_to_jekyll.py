@@ -83,6 +83,47 @@ def venue_parts(entry: dict) -> tuple[str, str]:
     return j, suffix
 
 
+_MONTHS = {
+    "jan": 1,
+    "feb": 2,
+    "mar": 3,
+    "apr": 4,
+    "may": 5,
+    "jun": 6,
+    "jul": 7,
+    "aug": 8,
+    "sep": 9,
+    "oct": 10,
+    "nov": 11,
+    "dec": 12,
+}
+
+
+def chrono_key(entry: dict) -> tuple[int, int]:
+    """(year, month). Missing month is 0 so it sorts after dated papers in that year."""
+    year_s = re.sub(r"[{}]", "", str(entry.get("year", "")).strip())
+    try:
+        year = int(year_s)
+    except ValueError:
+        year = 0
+    month_s = re.sub(r"[{}]", "", str(entry.get("month", "")).strip().lower())
+    if month_s.isdigit():
+        month = int(month_s)
+    else:
+        month = _MONTHS.get(month_s[:3], 0) if month_s else 0
+    return year, month
+
+
+def sort_keys_newest_first(keys: list, entries: dict[str, dict]) -> list:
+    """Newest year first. Same year keeps the order in pub_categories.yml."""
+    decorated = []
+    for i, key in enumerate(keys):
+        year, month = chrono_key(entries.get(str(key).lower(), {}))
+        decorated.append((-year, -month, i, key))
+    decorated.sort()
+    return [key for *_, key in decorated]
+
+
 def load_all_entries() -> dict[str, dict]:
     out: dict[str, dict] = {}
     for name in ("publications.bib", "manuscripts.bib"):
@@ -160,7 +201,7 @@ def main() -> None:
             overrides_all = {str(k).lower(): v for k, v in yaml.safe_load(f).items()}
 
     manuscripts = []
-    for key in cats.get("manuscripts", []):
+    for key in sort_keys_newest_first(cats.get("manuscripts", []), entries):
         item = build_item(key, entries, overrides_all)
         if item:
             manuscripts.append(item)
@@ -169,7 +210,7 @@ def main() -> None:
     for block in cats.get("publications", []):
         title = block.get("title", "")
         items = []
-        for key in block.get("keys", []):
+        for key in sort_keys_newest_first(block.get("keys", []), entries):
             item = build_item(key, entries, overrides_all)
             if item:
                 items.append(item)

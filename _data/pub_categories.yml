@@ -1,16 +1,20 @@
-# Citation keys per section (order preserved). Must match bibliography/*.bib entry IDs.
+# Citation keys per section. Must match bibliography/*.bib entry IDs.
+# Display order is newest year first (scripts/bib_to_jekyll.py).
+# Papers from the same year keep the order listed here.
 manuscripts:
   - zhang2026radish
   - jin2026conformal
+  - jin2026uncertainty
+  - tan2026dynamic
 
 publications:
   - title: "Neuroimaging"
     keys:
+      - jin2025high
+      - jin2024bayesian
       - jin2023dynamic
       - jin2023bayesian1
       - jiang2022time
-      - jin2024bayesian
-      - jin2025high
   - title: "Statistical methodology"
     keys:
       - cai2027conformal
@@ -21,14 +25,14 @@ publications:
       - jin2023bayesian
       - jin2023time
       - jin2022cfo
+      - jin2022approximate
       - jin2021unit
       - jin2020bayesian
-      - jin2022approximate
   - title: "Others"
     keys:
+      - wang2023two
+      - du2022deep
       - zhang2021efficacy
       - yin2020statistical
       - yin2020comparison
       - lam2020variable
-      - du2022deep
-      - wang2023two
