@@ -1,0 +1,286 @@
+# Full abstracts from the corresponding PDFs in files/, keyed by BibTeX ID.
+yin2020statistical: 'Background: Recently, three randomized clinical trials on coronavirus disease (COVID-19)
+  treatments were completed: one for lopinavir-ritonavir and two for remdesivir. One trial reported that
+  remdesivir was superior to placebo in shortening the time to recovery, while the other two showed no
+  benefit of the treatment under investigation. Objective: The aim of this paper is to, from a statistical
+  perspective, identify several key issues in the design and analysis of three COVID-19 trials and reanalyze
+  the data from the cumulative incidence curves in the three trials using more appropriate statistical
+  methods. Methods: The lopinavir-ritonavir trial enrolled 39 additional patients due to insignificant
+  results after the sample size reached the planned number, which led to inflation of the type I error
+  rate. The remdesivir trial of Wang et al failed to reach the planned sample size due to a lack of eligible
+  patients, and the bootstrap method was used to predict the quantity of clinical interest conditionally
+  and unconditionally if the trial had continued to reach the originally planned sample size. Moreover,
+  we used a terminal (or cure) rate model and a model-free metric known as the restricted mean survival
+  time or the restricted mean time to improvement (RMTI) to analyze the reconstructed data. The remdesivir
+  trial of Beigel et al reported the median recovery time of the remdesivir and placebo groups, and the
+  rate ratio for recovery, while both quantities depend on a particular time point representing local
+  information. We use the restricted mean time to recovery (RMTR) as a global and robust measure for efficacy.
+  Results: For the lopinavir-ritonavir trial, with the increase of sample size from 160 to 199, the type
+  I error rate was inflated from 0.05 to 0.071. The difference of RMTIs between the two groups evaluated
+  at day 28 was –1.67 days (95% CI –3.62 to 0.28; P=.09) in favor of lopinavir-ritonavir but not statistically
+  significant. For the remdesivir trial of Wang et al, the difference of RMTIs at day 28 was –0.89 days
+  (95% CI –2.84 to 1.06; P=.37). The planned sample size was 453, yet only 236 patients were enrolled.
+  The conditional prediction shows that the hazard ratio estimates would reach statistical significance
+  if the target sample size had been maintained. For the remdesivir trial of Beigel et al, the difference
+  of RMTRs between the remdesivir and placebo groups at day 30 was –2.7 days (95% CI –4.0 to –1.2; P<.001),
+  confirming the superiority of remdesivir. The difference in the recovery time at the 25th percentile
+  (95% CI –3 to 0; P=.65) was insignificant, while the differences became more statistically significant
+  at larger percentiles. Conclusions: Based on the statistical issues and lessons learned from the recent
+  three clinical trials on COVID-19 treatments, we suggest more appropriate approaches for the design
+  and analysis of ongoing and future COVID-19 trials.'
+yin2020comparison: 'Background: Since the outbreak of the novel coronavirus disease (COVID-19) in December
+  2019, the coronavirus has spread all over the world at an unprecedented rate. The transmissibility of
+  the coronavirus from asymptomatic patients to healthy individuals has received enormous attention. An
+  important study using COVID-19 data from the city of Ningbo, China, was carried out to estimate and
+  compare the transmission rates of the coronavirus by the symptomatic and asymptomatic patients. However,
+  in the original analysis, the usual chi-square tests were unduly used for some contingency tables with
+  small cell counts including zero, which may violate the assumptions for the chi-square test. Objective:
+  We reanalyze the data from the city of Ningbo with more appropriate statistical methods to draw more
+  reliable and sound conclusions on the transmission rates of the coronavirus by the symptomatic and asymptomatic
+  patients. Methods: We excluded the cases associated with the super-spreader and adopted a more appropriate
+  statistical method, including the permutation test and the Fisher exact test, to reanalyze the COVID-19
+  data from the city of Ningbo. Results: After excluding the cases related to the super-spreader, the
+  Fisher exact test yields a P value of .84, which indicates stronger evidence of no difference in the
+  transmission rates compared with the original analysis. The odds ratio of the coronavirus transmission
+  rates between the symptomatic and asymptomatic patients is 1.2 with a 95% confidence interval 0.5-2.8.
+  Conclusions: Through a more in-depth and comprehensive statistical analysis of the Ningbo data, we concluded
+  that there is no difference in the transmission rates of coronavirus between symptomatic and asymptomatic
+  patients.'
+lam2020variable: Change-point detection has been studied extensively with continuous data, while much
+  less research has been carried out for categorical data. Focusing on ordinal data, we reframe the change-point
+  detection problem in a Bayesian variable selection context. We propose a latent probit model in conjunction
+  with reversible jump Markov chain Monte Carlo to estimate both the number and locations of changepoints
+  with ordinal data. We conduct extensive simulation studies to assess the performance of our method.
+  As an illustration, we apply the new method to detect changes in the ordinal data from the north Atlantic
+  tropical cyclone record, which has an indication of global warming in the past decades.
+jin2020bayesian: Phase II clinical trials make a critical decision of go or no-go to a subsequent phase
+  III studies. A considerable proportion of promising drugs identified in phase II trials fail the confirmative
+  efficacy test in phase III. Recognizing the low posterior probabilities of H₁ when accepting the drug
+  under Simon’s two-stage design, the Bayesian enhancement two-stage (BET) design is proposed to strengthen
+  the passing criterion. Under the BET design, the lengths of highest posterior density (HPD) intervals,
+  posterior probabilities of H₀ and H₁ are computed to calibrate the design parameters, aiming to improve
+  the stability of the trial characteristics and strengthen the evidence for proceeding the drug development
+  forward. However, from a practical perspective, the HPD interval length lacks transparency and interpretability.
+  To circumvent this problem, we propose the BET design with error control (BETEC) by replacing the HPD
+  interval length with the posterior error rate. The BETEC design can achieve a balance between the posterior
+  false positive rate and false negative rate and, more importantly, it has an intuitive and clear interpretation.
+  We compare our method with the BET design and Simon’s design through extensive simulation studies. As
+  an illustration, we further apply BETEC to two recent clinical trials, and investigate its performance
+  in comparison with other competitive designs. Being both efficient and intuitive, the BETEC design can
+  serve as an alternative toolbox for implementing phase II single-arm trials.
+zhang2021efficacy: 'Background: We provided a comprehensive evaluation of efficacy of available treatments
+  for coronavirus disease 2019 (COVID-19). Methods: We searched for candidate COVID-19 studies in WHO
+  COVID-19 Global Research Database up to August 19, 2021. Randomized controlled trials for suspected
+  or confirmed COVID-19 patients published on peer-reviewed journals were included, regardless of demographic
+  characteristics. Outcome measures included mortality, mechanical ventilation, hospital discharge and
+  viral clearance. Bayesian network meta-analysis with fixed effects was conducted to estimate the effect
+  sizes using posterior means and 95% equal-tailed credible intervals (CrIs). Odds ratio (OR) was used
+  as the summary measure for treatment effect. Bayesian hierarchical models were used to estimate effect
+  sizes of treatments grouped by the treatment classifications. Results: We identified 222 eligible studies
+  with a total of 102,950 patients. Compared with the standard of care, imatinib, intravenous immunoglobulin
+  and tocilizumab led to lower risk of death; baricitinib plus remdesivir, colchicine, dexamethasone,
+  recombinant human granulocyte colony stimulating factor and tocilizumab indicated lower occurrence of
+  mechanical ventilation; tofacitinib, sarilumab, remdesivir, tocilizumab and baricitinib plus remdesivir
+  increased the hospital discharge rate; convalescent plasma, ivermectin, ivermectin plus doxycycline,
+  hydroxychloroquine, nitazoxanide and proxalutamide resulted in better viral clearance. From the treatment
+  class level, we found that the use of antineoplastic agents was associated with fewer mortality cases,
+  immunostimulants could reduce the risk of mechanical ventilation and immunosuppressants led to higher
+  discharge rates. Conclusions: This network meta-analysis identified superiority of several COVID-19
+  treatments over the standard of care in terms of mortality, mechanical ventilation, hospital discharge
+  and viral clearance. Tocilizumab showed its superiority compared with SOC on preventing severe outcomes
+  such as death and mechanical ventilation as well as increasing the discharge rate, which might be an
+  appropriate treatment for patients with severe or mild/moderate illness. We also found the clinical
+  efficacy of antineoplastic agents, immunostimulants and immunosuppressants with respect to the endpoints
+  of mortality, mechanical ventilation and discharge, which provides valuable information for the discovery
+  of potential COVID-19 treatments.'
+jin2021unit: In clinical trials, there often exist multiple historical studies for the same or related
+  treatment investigated in the current trial. Incorporating historical data in the analysis of the current
+  study is of great importance, as it can help to gain more information, improve efficiency, and provide
+  a more comprehensive evaluation of treatment. Enlightened by the unit information prior (UIP) concept
+  in the reference Bayesian test, we propose a new informative prior called UIP from an information perspective
+  that can adaptively borrow information from multiple historical datasets. We consider both binary and
+  continuous data and also extend the new UIP to linear regression settings. Extensive simulation studies
+  demonstrate that our method is comparable to other commonly used informative priors, while the interpretation
+  of UIP is intuitive and its implementation is relatively easy. One distinctive feature of UIP is that
+  its construction only requires summary statistics commonly reported in the literature rather than the
+  patient-level data. By applying our UIP to phase III clinical trials for investigating the efficacy
+  of memantine in Alzheimer’s disease, we illustrate its ability to adaptively borrow information from
+  multiple historical datasets. The Python codes for simulation studies and the real data application
+  are available at https://github.com/JINhuaqing/UIP.
+du2022deep: In the multi-armed bandit (MAB) framework, we investigate the problem of learning the means
+  of distributions that are associated with a finite number of arms under a monotonic constraint. Different
+  from the traditional MAB, our problem involves a parameter constraint and a limited trial budget (i.e.,
+  the number of arm pulls is small). However, the number of training samples can be as large as possible
+  through (infinite) simulations, while each training sample is of limited size. This situation arises
+  when some additional information is provided before the trial starts and each arm pull (or testing)
+  could be of extraordinary cost. For example, in cancer dose-finding clinical trials, higher toxicity
+  probabilities are typically associated with higher dose levels (i.e., the monotonic dose–toxicity constraint),
+  and the loss due to the drug’s toxicity, side-effects or death of patients can be enormous. We formulate
+  this problem in the reinforcement learning (RL) paradigm, which is referred to as a bandit arm localization
+  problem. We propose a novel approach in a double deep Q-learning framework, which is integrated with
+  a state-of-the-art statistical model to preserve the parameter constraint and develop a more effective
+  learning strategy. The double deep Q-learning model can be trained with a large (can be as large as
+  infinite) number of simulated trials, which is the first time to cast dose finding in the RL framework.
+  We evaluate the performance of our approach through extensive simulation studies in realistic settings
+  of phase I clinical trials. The proposed double deep Q-learning is shown to outperform the baseline
+  methods in cancer dose-finding trials.
+jin2022matrix: We study the problem of matrix completion when the missingness of the matrix entries is
+  dependent on the unobserved response values themselves and hence the missingness itself is informative.
+  Furthermore, we allow to take into account the covariate information to establish its relation with
+  the response and hence enable prediction. We devise a novel procedure to simultaneously complete the
+  partially observed matrix and assess the covariate effect. Allowing the matrix dimensions as well as
+  the number of covariates to grow ultra-high, under the classic low-rank matrix and sparse covariate
+  effect assumptions, we rigorously establish the statistical guarantee of our procedure and the algorithmic
+  convergence. The method is demonstrated via simulation studies and is used to analyze a Yelp data set
+  and a MovieLens data set.
+jiang2022time: Dynamic resting state functional connectivity (RSFC) characterizes fluctuations that occur
+  over time in functional brain networks. Existing methods to extract dynamic RSFCs, such as sliding-window
+  and clustering methods that are inherently non-adaptive, have various limitations such as high-dimensionality,
+  an inability to reconstruct brain signals, insufficiency of data for reliable estimation, insensitivity
+  to rapid changes in dynamics, and a lack of generalizability across multiply functional imaging modalities.
+  To overcome these deficiencies, we develop a novel and unifying time-varying dynamic network (TVDN)
+  framework for examining dynamic resting state functional connectivity. TVDN includes a generative model
+  that describes the relation between a low-dimensional dynamic RSFC and the brain signals, and an inference
+  algorithm that automatically and adaptively learns the low-dimensional manifold of dynamic RSFC and
+  detects dynamic state transitions in data. TVDN is applicable to multiple modalities of functional neuroimaging
+  such as fMRI and MEG/EEG. The estimated low-dimensional dynamic RSFCs manifold directly links to the
+  frequency content of brain signals. Hence we can evaluate TVDN performance by examining whether learnt
+  features can reconstruct observed brain signals. We conduct comprehensive simulations to evaluate TVDN
+  under hypothetical settings. We then demonstrate the application of TVDN with real fMRI and MEG data,
+  and compare the results with existing benchmarks. Results demonstrate that TVDN is able to correctly
+  capture the dynamics of brain activity and more robustly detect brain state switching both in resting
+  state fMRI and MEG data.
+jin2022approximate: In the development of new cancer treatment, an essential step is to determine the
+  maximum tolerated dose in a phase I clinical trial. In general, phase I trial designs can be classified
+  as either model-based or algorithm-based approaches. Modelbased phase I designs are typically more efficient
+  by using all observed data, while there is a potential risk of model misspecification that may lead
+  to unreliable dose assignment and incorrect maximum tolerated dose identification. In contrast, most
+  of the algorithm-based designs are less efficient in using cumulative information, because they tend
+  to focus on the observed data in the neighborhood of the current dose level for dose movement. To use
+  the data more efficiently yet without any model assumption, we propose a novel approximate Bayesian
+  computation approach to phase I trial design. Not only is the approximate Bayesian computation design
+  free of any dose–toxicity curve assumption, but it can also aggregate all the available information
+  accrued in the trial for dose assignment. Extensive simulation studies demonstrate its robustness and
+  efficiency compared with other phase I trial designs. We apply the approximate Bayesian computation
+  design to the MEK inhibitor selumetinib trial to demonstrate its satisfactory performance. The proposed
+  design can be a useful addition to the family of phase I clinical trial designs due to its simplicity,
+  efficiency and robustness.
+jin2022cfo: Recent revolution in oncology treatment has witnessed emergence and fast development of the
+  targeted therapy and immunotherapy. In contrast to traditional cytotoxic agents, these types of treatment
+  tend to be more tolerable and thus efficacy is of more concern. As a result, seamless phase I/II trials
+  have gained enormous popularity, which aim to identify the optimal biological dose (OBD) rather than
+  the maximum tolerated dose (MTD). To enhance the accuracy and robustness for identification of OBD,
+  we develop a calibration-free odds (CFO) design. For toxicity monitoring, the CFO design casts the current
+  dose in competition with its two neighboring doses to obtain an admissible set. For efficacy monitoring,
+  CFO selects the dose that has the largest posterior probability to achieve the highest efficacy under
+  the Bayesian paradigm. In contrast to most of the existing designs, the prominent merit of CFO is that
+  its main dose-finding component is model-free and calibration-free, which can greatly ease the burden
+  on artificial input of design parameters and thus enhance the robustness and objectivity of the design.
+  Extensive simulation studies demonstrate that the CFO design strikes a good balance between efficiency
+  and safety for MTD identification under phase I trials, and yields comparable or sometimes slightly
+  better performance for OBD identification than the competing methods under phase I/II trials.
+jin2022bayesian: Motivated by the wind turbine anomaly detection, we propose a Bayesian hierarchical model
+  (BHM) for the mean-change detection in multivariate sequences. By combining the exchange random order
+  distribution induced from the Poisson–Dirichlet process and nonlocal priors, BHM exhibits satisfactory
+  performance for mean-shift detection with multivariate sequences under different error distributions.
+  In particular, BHM yields the smallest detection error compared with other competitive methods considered
+  in the article. We use a local scan procedure to accelerate the computation, while the anomaly locations
+  are determined by maximizing the posterior probability through dynamic programming. We establish consistency
+  of the estimated number and locations of the change points and conduct extensive simulations to evaluate
+  the BHM approach. Among the popular change point detection algorithms, BHM yields the best performance
+  for most of the datasets in terms of the F1 score for the wind turbine anomaly detection.
+wang2023two: In oncology, it is commonplace to treat patients with a combination of drugs that deliver
+  different effects from different disease-curing or cancer-elimination perspectives. Such drug combinations
+  can often achieve higher efficacy in comparison with single-drug treatment due to synergy or non-overlapping
+  toxicity. Due to the small sample size, there is a growing need for efficient designs for phase I clinical
+  trials, especially for drug-combination trials. In the existing experimental design for phase I drug-combination
+  trials, most of the proposed methods are parametric and model-based, either requiring tuning parameters
+  or prior knowledge of the drug toxicity probabilities. We propose a two-dimensional calibration-free
+  odds (2dCFO) design for drug-combination trials, which utilizes not only the current dose information
+  but also that from all the neighborhood doses (i.e., along the left, right, up and down directions).
+  In contrast to interval-based designs which only use the current dose information, the 2dCFO is more
+  efficient and makes more accurate decisions because of its additional leverage over richer resources
+  of neighborhood data. Because our design makes decisions completely based on odds ratios, it does not
+  rely upon any dose–toxicity curve assumption. The simulations show that the 2dCFO delivers satisfactory
+  performances in terms of accuracy and efficiency as well as demonstrating great robustness due to its
+  non-parametric or model-free nature. More importantly, the 2dCFO only requires the minimal specification
+  of the target toxicity probability, which greatly eases the design process from the clinicians’ aspects.
+jin2023bayesian1: The relationship between brain functional connectivity and structural connectivity has
+  caught extensive attention of the neuroscience community, commonly inferred using mathematical modeling.
+  Among many modeling approaches, spectral graph model (SGM) is distinctive as it has a closed-form solution
+  of the wideband frequency spectra of brain oscillations, requiring only global biophysically interpretable
+  parameters. While SGM is parsimonious in parameters, the determination of SGM parameters is non-trivial.
+  Prior works on SGM determine the parameters through a computational intensive annealing algorithm, which
+  only provides a point estimate with no confidence intervals for parameter estimates. To fill this gap,
+  we incorporate the simulation-based inference (SBI) algorithm and develop a Bayesian procedure for inferring
+  the posterior distribution of the SGM parameters. Furthermore, using SBI dramatically reduces the computational
+  burden for inferring the SGM parameters. We evaluate the proposed SBI-SGM framework on the resting-state
+  magnetoencephalography recordings from healthy subjects and show that the proposed procedure has similar
+  performance to the annealing algorithm in recovering power spectra and the spatial distribution of the
+  alpha frequency band. In addition, we also analyze the correlations among the parameters and their uncertainty
+  with the posterior distribution which cannot be done with annealing inference. These analyses provide
+  a richer understanding of the interactions among biophysical parameters of the SGM. In general, the
+  use of simulation-based Bayesian inference enables robust and efficient computations of generative model
+  parameter uncertainties and may pave the way for the use of generative models in clinical translation
+  applications.
+jin2023dynamic: 'Dynamic resting state functional connectivity (RSFC) characterizes time-varying fluctuations
+  of functional brain network activity. While many studies have investigated static functional connectivity,
+  it has been unclear whether features of dynamic functional connectivity are associated with neurodegenerative
+  diseases. Popular sliding-window and clustering methods for extracting dynamic RSFC have various limitations
+  that prevent extracting reliable features to address this question. Here, we use a novel and robust
+  time-varying dynamic network (TVDN) approach to extract the dynamic RSFC features from high resolution
+  magnetoencephalography (MEG) data of participants with Alzheimer’s disease (AD) and matched controls.
+  The TVDN algorithm automatically and adaptively learns the low-dimensional spatiotemporal manifold of
+  dynamic RSFC and detects dynamic state transitions in data. We show that amongst all the functional
+  features we investigated, the dynamic manifold features are the most predictive of AD. These include:
+  the temporal complexity of the brain network, given by the number of state transitions and their dwell
+  times, and the spatial complexity of the brain network, given by the number of eigenmodes. These dynamic
+  features have higher sensitivity and specificity in distinguishing AD from healthy subjects than the
+  existing benchmarks do. Intriguingly, we found that AD patients generally have higher spatial complexity
+  but lower temporal complexity compared with healthy controls. We also show that graph theoretic metrics
+  of dynamic component of TVDN are significantly different in AD versus controls, while static graph metrics
+  are not statistically different. These results indicate that dynamic RSFC features are impacted in neurodegenerative
+  disease like Alzheimer’s disease, and may be crucial to understanding the pathophysiological trajectory
+  of these diseases.'
+jin2023time: Compared with most of the existing phase I designs, the recently proposed calibration-free
+  odds (CFO) design has been demonstrated to be robust, model-free, and easy to use in practice. However,
+  the original CFO design cannot handle late-onset toxicities, which have been commonly encountered in
+  phase I oncology dose-finding trials with targeted agents or immunotherapies. To account for late-onset
+  outcomes, we extend the CFO design to its time-to-event (TITE) version, which inherits the calibration-free
+  and model-free properties. One salient feature of CFO-type designs is to adopt game theory by competing
+  three doses at a time, including the current dose and the two neighboring doses, while intervalbased
+  designs only use the data at the current dose and is thus less efficient. We conduct comprehensive numerical
+  studies for the TITE-CFO design under both fixed and randomly generated scenarios. TITE-CFO shows robust
+  and efficient performances compared with interval-based and model-based counterparts. As a conclusion,
+  the TITE-CFO design provides robust, efficient, and easy-to-use alternatives for phase I trials when
+  the toxicity outcome is late-onset.
+jin2023bayesian: Interest in incorporating historical data in the clinical trial has increased with the
+  rising cost of conducting clinical trials. The intervention arm for the current trial often requires
+  prospective data to assess a novel treatment, and thus borrowing historical control data commensurate
+  in distribution to current control data is motivated in order to increase the allocation ratio to the
+  current intervention arm. Existing historical control borrowing adaptive designs adjust allocation ratios
+  based on the commensurability assessed through study-level summary statistics of the response agnostic
+  of the distributions of the trial subject characteristics in the current and historical trials. This
+  can lead to distributional imbalance of the current trial subject characteristics across the treatment
+  arms as well as between current control data and borrowed historical control data. Such covariate imbalance
+  may threaten the internal validity of the current trial by introducing confounding factors that affect
+  study endpoints. In this article, we propose a Bayesian design which borrows and updates the treatment
+  allocation ratios both covariate-adaptively and commensurate to covariate dependently assessed similarity
+  between the current and historical control data. We employ covariate-dependent discrepancy parameters
+  which are allowed to grow with the sample size and propose a regularized local regression procedure
+  for the estimation of the parameters. The proposed design also permits the current and the historical
+  controls to be similar to varying degree, depending on the subject level characteristics. We evaluate
+  the proposed design extensively under the settings derived from two placebo-controlled randomized trials
+  on vertebral fracture risk in post-menopausal women.
+jin2025high: Alzheimer’s disease (AD) is a progressive, chronic neurodegenerative disorder affecting millions
+  worldwide. A new clinical magnetoencephalography (MEG) study was conducted to identify neural activity
+  biomarkers and key brain regions in AD. Traditional methods for analyzing MEG data, which typically
+  extract features from power spectral density, suffer from information loss. Furthermore, functional
+  regression with variable selection tends to produce non-robust results, making it less ideal for drawing
+  reliable scientific conclusions. To address these challenges, we propose a high-dimensional hypothesis
+  testing (HDHT) framework for functional covariates and introduce a rigorous inference process to support
+  scientific conclusions. We establish the theoretical properties of the HDHT framework and validate its
+  performance through simulation studies. Applying the HDHT framework to the AD MEG data, we identify
+  19 important regions associated with cognitive functions that align with established AD pathophysiology.
+  These findings suggest that the non-invasive MEG can be a potential low-risk and low-toxicity modality
+  for monitoring neurodegenerative progression.

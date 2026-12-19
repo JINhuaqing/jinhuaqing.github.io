@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf9f2">
+  {% include theme.html %}
+  {% include seo.html %}
+  <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
+  {% if page.directory %}<script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>{% endif %}
+</head>
+<body data-page="{{ page.url | escape }}">
+  {% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
+  <a class="skip" href="#main">{% if zh %}跳至正文{% else %}Skip to content{% endif %}</a>
+  <header class="mast">
+    <div class="signature">
+      <a lang="zh-CN" hreflang="zh-CN" href="{{ '/zh/' | relative_url }}" title="中文主页">金华清</a>
+      <a lang="en" hreflang="en" href="{{ '/' | relative_url }}" title="English homepage">Huaqing Jin</a>
+    </div>
+    <nav aria-label="Main">
+      {% for entry in site.data.navigation.main %}
+        <a href="{{ entry.url | relative_url }}"{% if page.url == entry.url %} aria-current="page"{% endif %}>{{ entry.title }}</a>
+      {% endfor %}
+    </nav>
+    <button class="theme-toggle" type="button" hidden aria-pressed="false" aria-label="{% if zh %}夜间模式{% else %}Dark mode{% endif %}">
+      <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path class="moon" d="M21 13A9.2 9.2 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/>
+        <g class="sun">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+        </g>
+      </svg>
+    </button>
+  </header>
+  <main id="main">
+    {% if page.home %}
+      {% assign pg = site.data.publications_generated %}
+      {% assign papers = pg.manuscripts %}
+      {% for group in pg.publications %}{% assign papers = papers | concat: group.items %}{% endfor %}
+      {% include introduction.html %}
+    {% else %}
+      <div class="section-heading">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.directory %}<a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>{% endif %}
+      </div>
+    {% endif %}
+    <div class="{% if page.directory %}bibliography{% else %}prose{% endif %}">{{ content }}</div>
+  </main>
+  <footer>
+    <span>© {{ site.time | date: '%Y' }} Huaqing Jin</span>
+    <nav aria-label="More">
+      <a href="mailto:{{ site.author.email }}">Email</a>
+      <a href="{{ site.author.uri }}">Tsinghua</a>
+      <a href="{{ site.author.orcid }}">ORCID</a>
+      <a href="{{ site.author.researchgate }}">ResearchGate</a>
+      <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </footer>
+</body>
+</html>

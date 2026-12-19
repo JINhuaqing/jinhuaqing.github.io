@@ -1,29 +1,65 @@
 manuscripts:
 - id: zhang2026radish
   authors_html: Zhang, H., Qu, Y., Kim, M.O., <strong>Jin, H.</strong><sup>*</sup>
+  author_roles:
+  - corresponding
   title: 'RADISH: A Robust Covariate-Adaptive Trial Design with Historical Control Borrowing'
   title_url: https://arxiv.org/abs/2611.19968
+  year: '2026'
+  area: Clinical trial
+  home_label: '2026'
+  abstract: RADISH uses historical controls to inform randomized trials. It allows the amount of borrowing to vary with participant characteristics, so that differences between historical and concurrent controls can be assessed locally.
+  brief: true
+  bibtex: "@unpublished{zhang2026radish,\n  author = {Zhang, Hengtao and Qu, Yuanke and Kim, Mi-Ok and Jin, Huaqing},\n  title = {RADISH: A Robust Covariate-Adaptive Trial Design with Historical Control Borrowing},\n  year = {2026},\n  url = {https://arxiv.org/abs/2611.19968},\n  note = {Manuscript},\n}"
   venue_html: '2026'
   status: submitted
-  links: []
+  links:
+  - label: PDF
+    url: https://arxiv.org/pdf/2611.19968
 - id: jin2026conformal
   authors_html: <strong>Jin, H.</strong>, Qin, J., Huang, C.Y.<sup>*</sup>
+  author_roles:
+  - first
   title: Conformal Inference for Minority Subgroups via Cross-Group Borrowing
   title_url: null
+  year: '2026'
+  area: Statistical methodology
+  home_label: '2026'
+  abstract: ''
+  brief: false
+  bibtex: "@unpublished{jin2026conformal,\n  author = {Jin, Huaqing and Qin, Jing and Huang, Chiung-Yu},\n  title = {Conformal Inference for Minority Subgroups via Cross-Group Borrowing},\n  year = {2026},\n  note = {Manuscript},\n}"
   venue_html: '2026'
   status: submitted
   links: []
 - id: jin2026uncertainty
   authors_html: <strong>Jin, H.</strong>, Ma, Y., Jiang, F.<sup>*</sup>
+  author_roles:
+  - first
   title: Uncertainty-Aware Inference for Brain Volumetric Metrics via Multivariate Conformal Prediction
-  title_url: null
+  title_url: https://arxiv.org/abs/2612.27748
+  year: '2026'
+  area: Neuroimaging
+  home_label: '2026'
+  abstract: Reconstruction errors in accelerated MRI can affect estimates of regional brain volumes and left–right asymmetry. We use multivariate conformal prediction to quantify uncertainty in these measurements jointly and test whether prediction sets maintain their intended coverage in a new population.
+  brief: true
+  bibtex: "@unpublished{jin2026uncertainty,\n  author = {Jin, Huaqing and Ma, Yanyuan and Jiang, Fei},\n  title = {Uncertainty-Aware Inference for Brain Volumetric Metrics via Multivariate Conformal Prediction},\n  year = {2026},\n  url = {https://arxiv.org/abs/2612.27748},\n  note = {Manuscript},\n}"
   venue_html: '2026'
   status: submitted
-  links: []
+  links:
+  - label: PDF
+    url: https://arxiv.org/pdf/2612.27748
 - id: tan2026dynamic
   authors_html: Tan, R.<sup>+</sup>, <strong>Jin, H.</strong><sup>+</sup>, Zang, Y., Lin, Z.<sup>*</sup>
+  author_roles:
+  - first
   title: Dynamic Manifold Learning
   title_url: null
+  year: '2026'
+  area: Statistical methodology
+  home_label: '2026'
+  abstract: ''
+  brief: false
+  bibtex: "@unpublished{tan2026dynamic,\n  author = {Tan, Ruoxu and Jin, Huaqing and Zang, Yiming and Lin, Zhenhua},\n  title = {Dynamic Manifold Learning},\n  year = {2026},\n  note = {Manuscript},\n}"
   venue_html: '2026'
   status: submitted
   links: []
@@ -32,175 +68,409 @@ publications:
   items:
   - id: jin2025high
     authors_html: <strong>Jin, H.</strong>, Jiang, F.
+    author_roles:
+    - first
     title: High-dimensional inference for functional regression with an application to the Alzheimer’s disease magnetoencephalography study
     title_url: https://doi.org/10.1093/biostatistics/kxaf050
+    year: '2025'
+    area: Neuroimaging
+    home_label: Biostatistics · 2025
+    abstract: ''
+    brief: false
+    bibtex: "@article{jin2025high,\n  author = {Jin, Huaqing and Jiang, Fei},\n  title = {High-dimensional inference for functional regression with an application to the Alzheimer’s disease magnetoencephalography study},\n  journal = {Biostatistics},\n  year = {2025},\n  month = {12},\n  volume = {26},\n  number = {1},\n  pages = {kxaf050},\n  issn = {1465-4644},\n  doi = {10.1093/biostatistics/kxaf050},\n}"
     venue_html: <em>Biostatistics</em>, 26(1), kxaf050, 2025
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2025_biostat_HDF.pdf
+    - label: DOI
+      url: https://doi.org/10.1093/biostatistics/kxaf050
   - id: jin2024bayesian
     authors_html: <strong>Jin, H.</strong>, Abdelnour, F., Verma, P., Sipes, B.S., Nagarajan, S.S., Raj, A.<sup>*</sup>
+    author_roles:
+    - first
     title: Bayesian inference of frequency-specific functional connectivity in MEG imaging using a spectral graph model
-    title_url: http://jinhuaqing.github.io/files/2024_IMAG_SGM-FC.pdf
+    title_url: /files/2024_IMAG_SGM-FC.pdf
+    year: '2024'
+    area: Neuroimaging
+    home_label: Imaging Neuroscience · 2024
+    abstract: Understanding the relationship between structural connectivity (SC) and functional connectivity (FC) of the human brain is an important goal of neuroscience. Highly detailed mathematical models of neural masses exist that can simulate the interactions between functional activity and structural wiring. These models are often complex and require intensive computation. Most importantly, they do not provide a direct or intuitive interpretation of this structure–function relationship. In this study, we employ the emerging concepts of spectral graph theory to obtain this mapping in terms of graph harmonics, which are eigenvectors of the structural graph’s Laplacian matrix. In order to imbue these harmonics with biophysical underpinnings, we leverage recent advances in parsimonious spectral graph modeling (SGM) of brain activity. Here, we show that such a model can indeed be cast in terms of graph harmonics, and can provide a closed-form prediction of FC in an arbitrary frequency band. The model requires only three global, spatially invariant parameters, yet is capable of generating rich FC patterns in different frequency bands. Only a few harmonics are sufficient to reproduce realistic FC patterns. We applied the method to predict FC obtained from pairwise magnitude coherence of source-reconstructed resting-state magnetoencephalography (MEG) recordings of 36 healthy subjects. To enable efficient model inference, we adopted a deep neural network-based Bayesian procedure called simulation-based inference. Using this tool, we were able to speedily infer not only the single most likely model parameters, but also their full posterior distributions. We also implemented several other benchmark methods relating SC to FC, including graph diffusion and coupled neural mass models. The present method was shown to give the best performance overall. Notably, we discovered that a single biophysical parameterization is capable of fitting FCs from all relevant frequency bands simultaneously, an aspect that did not receive adequate attention in prior computational studies.
+    brief: false
+    bibtex: "@article{jin2024bayesian,\n  author = {Jin, Huaqing and Abdelnour, Farras and Verma, Parul and Sipes, Benjamin S. and Nagarajan, Srikantan S. and Raj, Ashish},\n  title = {Bayesian inference of frequency-specific functional connectivity in {MEG} imaging using a spectral graph model},\n  journal = {Imaging Neuroscience},\n  year = {2024},\n  month = {10},\n  volume = {2},\n  pages = {1-24},\n  issn = {2837-6056},\n  doi = {10.1162/imag_a_00307},\n}"
     venue_html: <em>Imaging Neuroscience</em>, 2, 1-24, 2024
     status: null
     links:
+    - label: PDF
+      url: /files/2024_IMAG_SGM-FC.pdf
     - label: Code
       url: https://github.com/JINhuaqing/SBI-SGM-FC_paper
+    - label: DOI
+      url: https://doi.org/10.1162/imag_a_00307
     - label: A clean implementation
       url: https://github.com/JINhuaqing/SBI-SGM-clean
     - label: Impact Statement of the journal
       url: https://direct.mit.edu/imag/pages/impact-statement
   - id: jin2023dynamic
     authors_html: <strong>Jin, H.</strong>, Ranasinghe, K.G., Prabhu, P., Dale, C., Gao, Y., Kudo, K., Vossel, K., Raj, A., Nagarajan, S.S.<sup>*</sup>, Jiang, F.<sup>*</sup>
+    author_roles:
+    - first
     title: Dynamic functional connectivity MEG features of Alzheimer’s disease
-    title_url: http://jinhuaqing.github.io/files/2023_NeuroImage_TVDNAD.pdf
+    title_url: /files/2023_Neuroimage_TVDNAD.pdf
+    year: '2023'
+    area: Neuroimaging
+    home_label: NeuroImage · 2023
+    abstract: Analyzing MEG neuroimaging data from a large-scale Alzheimer's disease study at UCSF to extract important biomarkers.
+    brief: false
+    bibtex: "@article{jin2023dynamic,\n  author = {Jin, Huaqing and Ranasinghe, Kamalini G and Prabhu, Pooja and Dale, Corby and Gao, Yijing and Kudo, Kiwamu and Vossel, Keith and Raj, Ashish and Nagarajan, Srikantan S and Jiang, Fei},\n  title = {Dynamic functional connectivity {MEG} features of Alzheimer’s disease},\n  journal = {NeuroImage},\n  year = {2023},\n  volume = {281},\n  pages = {120358},\n  publisher = {Elsevier},\n  doi = {10.1016/j.neuroimage.2023.120358},\n}"
     venue_html: <em>NeuroImage</em>, 281, 120358, 2023
     status: null
     links:
+    - label: PDF
+      url: /files/2023_Neuroimage_TVDNAD.pdf
     - label: Code
       url: https://github.com/JINhuaqing/TVDN-AD
+    - label: DOI
+      url: https://doi.org/10.1016/j.neuroimage.2023.120358
   - id: jin2023bayesian1
     authors_html: <strong>Jin, H.</strong><sup>+</sup>, Verma, P.<sup>+</sup>, Jiang, F., Nagarajan, S.S., Raj, A.<sup>*</sup>
+    author_roles:
+    - first
     title: Bayesian inference of a spectral graph model for brain oscillations
-    title_url: http://jinhuaqing.github.io/files/2023_NeuroImage_SBI_SGM.pdf
+    title_url: /files/2023_NeuroImage_SBI_SGM.pdf
+    year: '2023'
+    area: Neuroimaging
+    home_label: NeuroImage · 2023
+    abstract: A Bayesian procedure to investigate the brain structure--function relationship with spectral graph model.
+    brief: false
+    bibtex: "@article{jin2023bayesian1,\n  author = {Jin, Huaqing and Verma, Parul and Jiang, Fei and Nagarajan, Srikantan S and Raj, Ashish},\n  title = {Bayesian inference of a spectral graph model for brain oscillations},\n  journal = {NeuroImage},\n  year = {2023},\n  volume = {279},\n  pages = {120278},\n  publisher = {Elsevier},\n  doi = {10.1016/j.neuroimage.2023.120278},\n}"
     venue_html: <em>NeuroImage</em>, 279, 120278, 2023
     status: null
     links:
+    - label: PDF
+      url: /files/2023_NeuroImage_SBI_SGM.pdf
     - label: Code
       url: https://github.com/JINhuaqing/SBI-SGM
-    - label: Link
+    - label: DOI
+      url: https://doi.org/10.1016/j.neuroimage.2023.120278
+    - label: Publisher
       url: https://authors.elsevier.com/sd/article/S1053-8119(23)00429-9
   - id: jiang2022time
     authors_html: Jiang, F.<sup>+</sup>, <strong>Jin, H.</strong><sup>+</sup>, Gao, Y., Xie, X., Cummings, J., Raj, A., Nagarajan, S.<sup>*</sup>
+    author_roles:
+    - first
     title: Time-varying dynamic network model for dynamic resting state functional connectivity in fMRI and MEG imaging
-    title_url: http://jinhuaqing.github.io/files/2022_NeuroImage_TVDN.pdf
+    title_url: /files/2022_NeuroImage_TVDN.pdf
+    year: '2022'
+    area: Neuroimaging
+    home_label: NeuroImage · 2022
+    abstract: A framework for examining dynamic resting state functional connectivity from multiple modalities of functional neuroimaging.
+    brief: false
+    bibtex: "@article{jiang2022time,\n  author = {Jiang, Fei and Jin, Huaqing and Gao, Yijing and Xie, Xihe and Cummings, Jennifer and Raj, Ashish and Nagarajan, Srikantan},\n  title = {Time-varying dynamic network model for dynamic resting state functional connectivity in {fMRI} and {MEG} imaging},\n  journal = {NeuroImage},\n  year = {2022},\n  volume = {254},\n  pages = {119131},\n  publisher = {Elsevier},\n  doi = {10.1016/j.neuroimage.2022.119131},\n}"
     venue_html: <em>NeuroImage</em>, 254, 119131, 2022
     status: null
     links:
+    - label: PDF
+      url: /files/2022_NeuroImage_TVDN.pdf
     - label: Code
       url: https://github.com/JINhuaqing/TVDN
+    - label: DOI
+      url: https://doi.org/10.1016/j.neuroimage.2022.119131
 - title: Statistical methodology
   items:
   - id: cai2027conformal
     authors_html: Cai, H.<sup>+</sup>, <strong>Jin, H.</strong><sup>+</sup>, Li, L.<sup>*</sup>
+    author_roles:
+    - first
     title: Conformal Diffusion Models for Individual Treatment Effect Estimation and Inference
     title_url: https://arxiv.org/abs/2408.01582
+    year: '2027'
+    area: Statistical methodology
+    home_label: Biometrics
+    abstract: We use diffusion models to estimate potential outcome distributions from observational data. Conformal inference then yields intervals for individual treatment effects. The method uses propensity scores and local covariate information to account for distribution shifts.
+    brief: true
+    bibtex: "@article{cai2027conformal,\n  author = {Cai, Hengrui and Jin, Huaqing and Li, Lexin},\n  title = {Conformal Diffusion Models for Individual Treatment Effect Estimation and Inference},\n  journal = {Biometrics},\n  year = {2027},\n  url = {https://arxiv.org/abs/2408.01582},\n}"
     venue_html: <em>Biometrics</em>, 2027
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: https://arxiv.org/pdf/2408.01582
   - id: jin2022bayesian
     authors_html: <strong>Jin, H.</strong>, Yin, G., Yuan, B., Jiang, F.<sup>*</sup>
+    author_roles:
+    - first
     title: Bayesian hierarchical model for change point detection in multivariate sequences
-    title_url: http://jinhuaqing.github.io/files/2022_Technometrics_Mulseq.pdf
-    venue_html: <em>Technometrics</em>, 64(2), 177--186, 2022
+    title_url: /files/2022_Technometrics_Mulseq.pdf
+    year: '2022'
+    area: Statistical methodology
+    home_label: Technometrics · 2022
+    abstract: An algorithm for anomaly detection on the wind power generation system.
+    brief: false
+    bibtex: "@article{jin2022bayesian,\n  author = {Jin, Huaqing and Yin, Guosheng and Yuan, Binhang and Jiang, Fei},\n  title = {Bayesian hierarchical model for change point detection in multivariate sequences},\n  journal = {Technometrics},\n  year = {2022},\n  volume = {64},\n  number = {2},\n  pages = {177--186},\n  publisher = {Taylor \\& Francis},\n  doi = {10.1080/00401706.2021.1927848},\n}"
+    venue_html: <em>Technometrics</em>, 64(2), 177–186, 2022
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2022_Technometrics_Mulseq.pdf
+    - label: Supplement
+      url: /files/2022_Technometrics_Mulseq_supp.pdf
+    - label: DOI
+      url: https://doi.org/10.1080/00401706.2021.1927848
   - id: jin2022matrix
     authors_html: <strong>Jin, H.</strong>, Ma, Y., Jiang, F.<sup>*</sup>
+    author_roles:
+    - first
     title: Matrix completion with covariate information and informative missingness
-    title_url: http://jinhuaqing.github.io/files/2022_JMLR_MNAR.pdf
-    venue_html: <em>Journal of Machine Learning Research</em>, 23(180), 1--62, 2022
+    title_url: /files/2022_JMLR_MNAR.pdf
+    year: '2022'
+    area: Statistical methodology
+    home_label: Journal of Machine Learning Research · 2022
+    abstract: Study the matrix completion problem with informative missing and covariates under the high-dimensional setting.
+    brief: false
+    bibtex: "@article{jin2022matrix,\n  author = {Jin, Huaqing and Ma, Yanyuan and Jiang, Fei},\n  title = {Matrix completion with covariate information and informative missingness},\n  journal = {Journal of Machine Learning Research},\n  year = {2022},\n  volume = {23},\n  number = {180},\n  pages = {1--62},\n}"
+    venue_html: <em>Journal of Machine Learning Research</em>, 23(180), 1–62, 2022
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2022_JMLR_MNAR.pdf
 - title: Clinical trial
   items:
   - id: jin2023bayesian
     authors_html: <strong>Jin, H.</strong>, Kim, M.O., Scheffler, A., Jiang, F.<sup>*</sup>
+    author_roles:
+    - first
     title: Bayesian adaptive design for covariate-adaptive historical control information borrowing
-    title_url: http://jinhuaqing.github.io/files/2023_SIM_CAHB.pdf
-    venue_html: <em>Statistics in medicine</em>, 42(29), 5338--5352, 2023
+    title_url: /files/2023_SIM_CAHB.pdf
+    year: '2023'
+    area: Clinical trial
+    home_label: Statistics in medicine · 2023
+    abstract: A new phase III design to borrow information from historical data at an individual level.
+    brief: false
+    bibtex: "@article{jin2023bayesian,\n  author = {Jin, Huaqing and Kim, Mi-Ok and Scheffler, Aaron and Jiang, Fei},\n  title = {Bayesian adaptive design for covariate-adaptive historical control information borrowing},\n  journal = {Statistics in medicine},\n  year = {2023},\n  volume = {42},\n  number = {29},\n  pages = {5338--5352},\n  publisher = {Wiley Online Library},\n  doi = {10.1002/sim.9913},\n}"
+    venue_html: <em>Statistics in medicine</em>, 42(29), 5338–5352, 2023
     status: null
     links:
-    - label: Supp
-      url: http://jinhuaqing.github.io/files/2023_SIM_CAHB_supp.pdf
+    - label: PDF
+      url: /files/2023_SIM_CAHB.pdf
     - label: Code
       url: https://github.com/JINhuaqing/HistTrial
+    - label: Supplement
+      url: /files/2023_SIM_CAHB_supp.pdf
+    - label: DOI
+      url: https://doi.org/10.1002/sim.9913
   - id: jin2023time
     authors_html: <strong>Jin, H.</strong>, Yin, G.<sup>*</sup>
+    author_roles:
+    - first
     title: 'Time-to-event calibration-free odds design: a robust efficient design for phase I trials with late-onset outcomes'
-    title_url: http://jinhuaqing.github.io/files/2023_PharmStat_TITE_CFO.pdf
-    venue_html: <em>Pharmaceutical Statistics</em>, 22(5), 773--783, 2023
+    title_url: /files/2023_PharmStat_TITE_CFO.pdf
+    year: '2023'
+    area: Clinical trial
+    home_label: Pharmaceutical Statistics · 2023
+    abstract: A extension of CFO design via considering the time-to-event endpoint.
+    brief: false
+    bibtex: "@article{jin2023time,\n  author = {Jin, Huaqing and Yin, Guosheng},\n  title = {Time-to-event calibration-free odds design: a robust efficient design for phase I trials with late-onset outcomes},\n  journal = {Pharmaceutical Statistics},\n  year = {2023},\n  volume = {22},\n  number = {5},\n  pages = {773--783},\n  publisher = {Wiley Online Library},\n  doi = {10.1002/pst.2304},\n}"
+    venue_html: <em>Pharmaceutical Statistics</em>, 22(5), 773–783, 2023
     status: null
     links:
-    - label: Supp
-      url: http://jinhuaqing.github.io/files/2023_PharmStat_TITE_CFO_supp.pdf
+    - label: PDF
+      url: /files/2023_PharmStat_TITE_CFO.pdf
+    - label: Supplement
+      url: /files/2023_PharmStat_TITE_CFO_supp.pdf
+    - label: DOI
+      url: https://doi.org/10.1002/pst.2304
   - id: jin2022cfo
     authors_html: <strong>Jin, H.</strong>, Yin, G.<sup>*</sup>
+    author_roles:
+    - first
     title: 'CFO: Calibration-free odds design for phase I/II clinical trials'
-    title_url: http://jinhuaqing.github.io/files/2022_SMMR_CFO.pdf
-    venue_html: <em>Statistical Methods in Medical Research</em>, 31(6), 1051--1066, 2022
+    title_url: /files/2022_SMMR_CFO.pdf
+    year: '2022'
+    area: Clinical trial
+    home_label: SMMR · 2022
+    abstract: A phase I/II design which does not require parameter calibration before implementation.
+    brief: false
+    bibtex: "@article{jin2022cfo,\n  author = {Jin, Huaqing and Yin, Guosheng},\n  title = {{CFO}: Calibration-free odds design for phase I/II clinical trials},\n  journal = {Statistical Methods in Medical Research},\n  year = {2022},\n  volume = {31},\n  number = {6},\n  pages = {1051--1066},\n  publisher = {SAGE Publications Sage UK: London, England},\n  doi = {10.1177/09622802221079353},\n}"
+    venue_html: <em>Statistical Methods in Medical Research</em>, 31(6), 1051–1066, 2022
     status: null
     links:
-    - label: Supp
-      url: http://jinhuaqing.github.io/files/2022_SMMR_CFO_supp.pdf
+    - label: PDF
+      url: /files/2022_SMMR_CFO.pdf
     - label: Code
       url: https://github.com/JINhuaqing/CFO
+    - label: Supplement
+      url: /files/2022_SMMR_CFO_supp.pdf
+    - label: DOI
+      url: https://doi.org/10.1177/09622802221079353
   - id: jin2022approximate
     authors_html: <strong>Jin, H.</strong>, Du, W., Yin, G.<sup>*</sup>
+    author_roles:
+    - first
     title: Approximate Bayesian computation design for phase I clinical trials
-    title_url: http://jinhuaqing.github.io/files/2022_SMMR_ABC.pdf
-    venue_html: <em>Statistical methods in medical research</em>, 31(12), 2310--2322, 2022
+    title_url: /files/2022_SMMR_ABC.pdf
+    year: '2022'
+    area: Clinical trial
+    home_label: Statistical methods in medical research · 2022
+    abstract: A phase I design based on the approximate Bayesian computation which is model-free.
+    brief: false
+    bibtex: "@article{jin2022approximate,\n  author = {Jin, Huaqing and Du, Wenbin and Yin, Guosheng},\n  title = {Approximate Bayesian computation design for phase I clinical trials},\n  journal = {Statistical methods in medical research},\n  year = {2022},\n  volume = {31},\n  number = {12},\n  pages = {2310--2322},\n  publisher = {SAGE Publications Sage UK: London, England},\n  doi = {10.1177/09622802221122402},\n}"
+    venue_html: <em>Statistical methods in medical research</em>, 31(12), 2310–2322, 2022
     status: null
     links:
-    - label: Supp
-      url: http://jinhuaqing.github.io/files/2022_SMMR_ABC_supp.pdf
+    - label: PDF
+      url: /files/2022_SMMR_ABC.pdf
+    - label: Supplement
+      url: /files/2022_SMMR_ABC_supp.pdf
+    - label: DOI
+      url: https://doi.org/10.1177/09622802221122402
   - id: jin2021unit
     authors_html: <strong>Jin, H.</strong>, Yin, G.<sup>*</sup>
+    author_roles:
+    - first
     title: Unit information prior for adaptive information borrowing from multiple historical datasets
-    title_url: http://jinhuaqing.github.io/files/2021_SIM_UIP.pdf
-    venue_html: <em>Statistics in Medicine</em>, 40(25), 5657--5672, 2021
-    status: null
-    links: []
-  - id: jin2020bayesian
-    authors_html: <strong>Jin, H.</strong>, Yin, G.<sup>*</sup>
-    title: Bayesian enhancement two-stage design with error control for phase II clinical trials
-    title_url: http://jinhuaqing.github.io/files/2020_SIM_BETEC.pdf
-    venue_html: <em>Statistics in Medicine</em>, 39(29), 4452--4465, 2020
+    title_url: /files/2021_SIM_UIP.pdf
+    year: '2021'
+    area: Clinical trial
+    home_label: Statistics in Medicine · 2021
+    abstract: An informative prior for borrowing information from multiple historical trials.
+    brief: false
+    bibtex: "@article{jin2021unit,\n  author = {Jin, Huaqing and Yin, Guosheng},\n  title = {Unit information prior for adaptive information borrowing from multiple historical datasets},\n  journal = {Statistics in Medicine},\n  year = {2021},\n  volume = {40},\n  number = {25},\n  pages = {5657--5672},\n  publisher = {Wiley Online Library},\n  doi = {10.1002/sim.9146},\n}"
+    venue_html: <em>Statistics in Medicine</em>, 40(25), 5657–5672, 2021
     status: null
     links:
+    - label: PDF
+      url: /files/2021_SIM_UIP.pdf
+    - label: Code
+      url: https://github.com/JINhuaqing/UIP
+    - label: DOI
+      url: https://doi.org/10.1002/sim.9146
+  - id: jin2020bayesian
+    authors_html: <strong>Jin, H.</strong>, Yin, G.<sup>*</sup>
+    author_roles:
+    - first
+    title: Bayesian enhancement two-stage design with error control for phase II clinical trials
+    title_url: /files/2020_SIM_BETEC.pdf
+    year: '2020'
+    area: Clinical trial
+    home_label: Statistics in Medicine · 2020
+    abstract: Two phase II clinical trial designs which control the posterior probability of null hypothesis in phase II trials and are easy to interpret and implement.
+    brief: false
+    bibtex: "@article{jin2020bayesian,\n  author = {Jin, Huaqing and Yin, Guosheng},\n  title = {Bayesian enhancement two-stage design with error control for phase II clinical trials},\n  journal = {Statistics in Medicine},\n  year = {2020},\n  volume = {39},\n  number = {29},\n  pages = {4452--4465},\n  publisher = {Wiley Online Library},\n  doi = {10.1002/sim.8734},\n}"
+    venue_html: <em>Statistics in Medicine</em>, 39(29), 4452–4465, 2020
+    status: null
+    links:
+    - label: PDF
+      url: /files/2020_SIM_BETEC.pdf
     - label: Code
       url: https://github.com/JINhuaqing/BETEC
+    - label: DOI
+      url: https://doi.org/10.1002/sim.8734
 - title: Others
   items:
   - id: wang2023two
     authors_html: Wang, W., <strong>Jin, H.</strong>, Zhang, Y.D., Yin, G.<sup>*</sup>
+    author_roles: []
     title: Two-dimensional calibration-free odds design for phase I drug-combination trials
-    title_url: http://jinhuaqing.github.io/files/2023_FO_2dCFO.pdf
+    title_url: /files/2023_FO_2dCFO.pdf
+    year: '2023'
+    area: Others
+    home_label: Frontiers in Oncology · 2023
+    abstract: ''
+    brief: false
+    bibtex: "@article{wang2023two,\n  author = {Wang, Wenliang and Jin, Huaqing and Zhang, Yan Dora and Yin, Guosheng},\n  title = {Two-dimensional calibration-free odds design for phase I drug-combination trials},\n  journal = {Frontiers in Oncology},\n  year = {2023},\n  volume = {13},\n  pages = {1294258},\n  publisher = {Frontiers Media SA},\n  doi = {10.3389/fonc.2023.1294258},\n}"
     venue_html: <em>Frontiers in Oncology</em>, 13, 1294258, 2023
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2023_FO_2dCFO.pdf
+    - label: DOI
+      url: https://doi.org/10.3389/fonc.2023.1294258
   - id: du2022deep
     authors_html: Du, W., <strong>Jin, H.</strong>, Yu, C., Yin, G.<sup>*</sup>
+    author_roles: []
     title: Deep Reinforcement Learning for Bandit Arm Localization
-    title_url: http://jinhuaqing.github.io/files/2022_ICBD_RLPhaseI.pdf
-    venue_html: <em>2022 IEEE International Conference on Big Data (Big Data)</em>, 5243--5252, 2022
+    title_url: /files/2022_ICBD_RLPhaseI.pdf
+    year: '2022'
+    area: Others
+    home_label: 2022 IEEE International Conference on Big Data (Big Data) · 2022
+    abstract: ''
+    brief: false
+    bibtex: "@inproceedings{du2022deep,\n  author = {Du, Wenbin and Jin, Huaqing and Yu, Chao and Yin, Guosheng},\n  title = {Deep Reinforcement Learning for Bandit Arm Localization},\n  booktitle = {2022 IEEE International Conference on Big Data (Big Data)},\n  year = {2022},\n  pages = {5243--5252},\n  organization = {IEEE},\n  doi = {10.1109/BigData55660.2022.10020647},\n}"
+    venue_html: <em>2022 IEEE International Conference on Big Data (Big Data)</em>, 5243–5252, 2022
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2022_ICBD_RLPhaseI.pdf
+    - label: DOI
+      url: https://doi.org/10.1109/BigData55660.2022.10020647
   - id: zhang2021efficacy
     authors_html: Zhang, C., <strong>Jin, H.</strong>, Wen, Y.F., Yin, G.<sup>*</sup>
+    author_roles: []
     title: 'Efficacy of COVID-19 treatments: a Bayesian network meta-analysis of randomized controlled trials'
-    title_url: http://jinhuaqing.github.io/files/2021_FPH_MetaCovid.pdf
+    title_url: /files/2021_FPH_MetaCovid.pdf
+    year: '2021'
+    area: Others
+    home_label: Frontiers in Public Health · 2021
+    abstract: ''
+    brief: false
+    bibtex: "@article{zhang2021efficacy,\n  author = {Zhang, Chenyang and Jin, Huaqing and Wen, Yi Feng and Yin, Guosheng},\n  title = {Efficacy of COVID-19 treatments: a Bayesian network meta-analysis of randomized controlled trials},\n  journal = {Frontiers in Public Health},\n  year = {2021},\n  volume = {9},\n  pages = {729559},\n  publisher = {Frontiers Media SA},\n  doi = {10.3389/fpubh.2021.729559},\n}"
     venue_html: <em>Frontiers in Public Health</em>, 9, 729559, 2021
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2021_FPH_MetaCovid.pdf
+    - label: DOI
+      url: https://doi.org/10.3389/fpubh.2021.729559
   - id: yin2020statistical
     authors_html: Yin, G.<sup>*</sup>, Zhang, C., <strong>Jin, H.</strong>
+    author_roles: []
     title: Statistical issues and lessons learned from COVID-19 clinical trials with lopinavir-ritonavir and remdesivir
-    title_url: http://jinhuaqing.github.io/files/2020_JPH_Issue.pdf
+    title_url: /files/2020_JPH_Issue.pdf
+    year: '2020'
+    area: Others
+    home_label: JMIR Public Health and Surveillance · 2020
+    abstract: ''
+    brief: false
+    bibtex: "@article{yin2020statistical,\n  author = {Yin, Guosheng and Zhang, Chenyang and Jin, Huaqing},\n  title = {Statistical issues and lessons learned from COVID-19 clinical trials with lopinavir-ritonavir and remdesivir},\n  journal = {JMIR Public Health and Surveillance},\n  year = {2020},\n  volume = {6},\n  number = {3},\n  pages = {e19538},\n  publisher = {JMIR Publications Inc., Toronto, Canada},\n  doi = {10.2196/19538},\n}"
     venue_html: <em>JMIR Public Health and Surveillance</em>, 6(3), e19538, 2020
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2020_JPH_Issue.pdf
+    - label: DOI
+      url: https://doi.org/10.2196/19538
   - id: yin2020comparison
     authors_html: Yin, G.<sup>*</sup>, <strong>Jin, H.</strong>
+    author_roles: []
     title: 'Comparison of transmissibility of coronavirus between symptomatic and asymptomatic patients: reanalysis of the Ningbo COVID-19 data'
-    title_url: http://jinhuaqing.github.io/files/2020_JPH_Ningbo.pdf
+    title_url: /files/2020_JPH_Ningbo.pdf
+    year: '2020'
+    area: Others
+    home_label: JMIR public health and surveillance · 2020
+    abstract: ''
+    brief: false
+    bibtex: "@article{yin2020comparison,\n  author = {Yin, Guosheng and Jin, Huaqing},\n  title = {Comparison of transmissibility of coronavirus between symptomatic and asymptomatic patients: reanalysis of the Ningbo COVID-19 data},\n  journal = {JMIR public health and surveillance},\n  year = {2020},\n  volume = {6},\n  number = {2},\n  pages = {e19464},\n  publisher = {JMIR Publications Inc., Toronto, Canada},\n  doi = {10.2196/19464},\n}"
     venue_html: <em>JMIR public health and surveillance</em>, 6(2), e19464, 2020
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2020_JPH_Ningbo.pdf
+    - label: DOI
+      url: https://doi.org/10.2196/19464
   - id: lam2020variable
     authors_html: Lam, C.K., <strong>Jin, H.</strong>, Jiang, F., Yin, G.<sup>*</sup>
-    title: A Variable Selection Approach to Multiple Change-Points Detection
-    title_url: http://jinhuaqing.github.io/files/2020_SII_MCPT.pdf
-    venue_html: <em>Statistics and Its Interface</em>, 13(2), 251--260, 2020
+    author_roles: []
+    title: A Variable Selection Approach to Multiple Change-Points Detection with Ordinal Data
+    title_url: /files/2020_SII_MCPT.pdf
+    year: '2020'
+    area: Others
+    home_label: Statistics and Its Interface · 2020
+    abstract: ''
+    brief: false
+    bibtex: "@article{lam2020variable,\n  author = {Lam, Chi Kin and Jin, Huaqing and Jiang, Fei and Yin, Guosheng},\n  title = {A Variable Selection Approach to Multiple Change-Points Detection with Ordinal Data},\n  journal = {Statistics and Its Interface},\n  year = {2020},\n  volume = {13},\n  number = {2},\n  pages = {251--260},\n  publisher = {International Press of Boston},\n  doi = {10.4310/SII.2020.v13.n2.a9},\n}"
+    venue_html: <em>Statistics and Its Interface</em>, 13(2), 251–260, 2020
     status: null
-    links: []
+    links:
+    - label: PDF
+      url: /files/2020_SII_MCPT.pdf
+    - label: DOI
+      url: https://doi.org/10.4310/SII.2020.v13.n2.a9

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Update Homepage Publications"
+  short_description: "Add papers, find PDFs and extract original figures"
+  default_prompt: "Use $update-homepage-publications to update my homepage from new BibTeX entries, find any missing PDFs online, select original figures, and verify the local site."

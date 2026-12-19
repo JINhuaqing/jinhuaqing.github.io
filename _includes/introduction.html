@@ -1,0 +1,26 @@
+<section class="intro">
+  <img width="3120" height="2080" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="{{ page.title }}" fetchpriority="high">
+  <div>
+    <h1>{% if zh %}金华清{% else %}Huaqing Jin{% endif %}</h1>
+    <div class="position">{{ page.position }}</div>
+    <p>{{ page.intro }}</p>
+    <nav aria-label="Contact">
+      <a href="mailto:{{ site.author.email }}">{% if zh %}邮箱{% else %}Email{% endif %} ↗</a>
+      <a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
+    </nav>
+  </div>
+</section>
+<section>
+  <div class="section-heading">
+    <h2>{% if zh %}代表论文{% else %}Selected publications{% endif %}</h2>
+    <a href="{{ '/publications/' | relative_url }}">{% if zh %}全部论文{% else %}Full list{% endif %} ↗</a>
+  </div>
+  {% for key in site.data.pub_categories.selected %}
+    {% assign paper = papers | where: 'id', key | first %}
+    <a class="highlight" href="{{ '/publications/' | relative_url }}#{{ key }}">
+      <span>{{ paper.home_label | escape }}</span>
+      <strong>{{ paper.title }}</strong><span aria-hidden="true">↗</span>
+    </a>
+  {% endfor %}
+</section>

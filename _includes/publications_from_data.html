@@ -1,43 +1,90 @@
 {% assign pg = site.data.publications_generated %}
-{% if pg == nil %}
-  <p>Publications data missing. Run <code>make pubs</code> or <code>python scripts/bib_to_jekyll.py</code>.</p>
-{% else %}
-
-{% if pg.manuscripts.size > 0 %}
-<h2 id="manuscripts"><strong>Manuscripts</strong></h2>
-<p><small>+: Co-first; *: Corresponding author</small></p>
-<ol>
-  {% for item in pg.manuscripts %}
-  <li>
-    <span>{{ item.authors_html }}</span>
-    {% if item.title_url %}
-    <a href="{{ item.title_url }}">{{ item.title }}</a>{% else %}<span>{{ item.title }}</span>{% endif %},
-    <span>{{ item.venue_html }}</span>{%- if item.status -%}
-      {%- assign vl = item.venue_html | strip_html | downcase -%}
-      {%- unless vl contains 'submitted' %}, <strong>{{ item.status }}</strong>{% endunless -%}
-    {%- endif %}
-    {% for l in item.links %} [<a href="{{ l.url }}">{{ l.label }}</a>]{% endfor %}
-  </li>
+{% assign papers = pg.manuscripts %}
+{% for group in pg.publications %}{% assign papers = papers | concat: group.items %}{% endfor %}
+{% assign years = papers | map: "year" | uniq | sort | reverse %}
+{% assign areas = papers | map: "area" | uniq | sort %}
+<div id="library">
+  <form id="filters" role="search" hidden>
+    <div class="scope" role="group" aria-label="Publication list">
+      <button type="button" data-scope="all" aria-pressed="true">All publications</button>
+      <button type="button" data-scope="selected" aria-pressed="false">Selected</button>
+    </div>
+    <div class="fields">
+      <label class="query">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        <input type="search" name="q" aria-label="Search publications" placeholder="Search publications…" autocomplete="off">
+      </label>
+      <select name="year" aria-label="Year or manuscript status">
+        <option value="">All years</option>
+        <option value="manuscript">Manuscript</option>
+        {% for year in years %}<option>{{ year }}</option>{% endfor %}
+      </select>
+      <select name="area" aria-label="Research area">
+        <option value="">All research areas</option>
+        {% for area in areas %}<option>{{ area | escape }}</option>{% endfor %}
+      </select>
+      <select name="authorship" aria-label="Huaqing Jin’s author role">
+        <option value="">All author roles</option>
+        <option value="corresponding">Corresponding author</option>
+        <option value="first">First or co-first author</option>
+      </select>
+    </div>
+    <div class="results"><span role="status" id="result-count"></span><button type="button" id="clear">Clear filters</button></div>
+  </form>
+  <p class="legend"><sup>+</sup> Co-first author &nbsp; · &nbsp; <sup>*</sup> Corresponding author</p>
+  <p id="empty" hidden>No matching publications. Try another keyword or clear the filters.</p>
+  {% for item in papers %}
+    {% assign abstract = site.data.pub_abstracts[item.id] | default: item.abstract %}
+    <article id="{{ item.id }}" class="paper" data-year="{{ item.year }}"
+      {% if pg.manuscripts contains item %}data-manuscript{% endif %}
+      data-roles="{{ item.author_roles | join: ' ' }}" data-area="{{ item.area | escape }}"{% for key in site.data.pub_categories.selected %}{% if key == item.id %} data-selected="{{ forloop.index }}"{% endif %}{% endfor %}>
+      <div class="paper-body">
+        <div class="byline">{{ item.area | escape }}{% if item.status %} · Manuscript · {{ item.status | escape }}{% endif %}</div>
+        <h2>{% if item.title_url %}<a href="{{ item.title_url | relative_url | escape }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h2>
+        <p class="authors">{{ item.authors_html }}</p>
+        <p class="venue">{{ item.venue_html }}</p>
+        <div class="actions">
+          {% for link in item.links %}<a href="{{ link.url | relative_url | escape }}">{{ link.label | escape }} ↗</a>{% endfor %}
+          <button type="button" class="copy" hidden aria-live="polite">Copy BibTeX</button>
+        </div>
+      </div>
+      {% assign fig = site.data.pub_figures[item.id] %}
+      {% if fig %}
+        {% assign source = item.links | where: "label", "PDF" | first %}
+        {% assign image = '/images/papers/' | append: item.id %}
+        <figure>
+          <a class="paper-figure" href="{{ image | append: '.webp' | relative_url }}" aria-label="Enlarge Figure {{ fig.number }} from {{ item.title | escape_once }}">
+            <img loading="lazy" decoding="async" alt="{{ fig.caption | escape }}" src="{{ image | append: '-thumb.webp' | relative_url }}">
+          </a>
+          <figcaption>
+            <span>Figure {{ fig.number }}</span>
+            <a class="source-page" href="{{ fig.source | default: source.url | relative_url | escape }}#page={{ fig.page }}">PDF p. {{ fig.page }} ↗</a>
+          </figcaption>
+        </figure>
+      {% endif %}
+      {% if abstract and abstract != empty %}
+        <details class="abstract">
+          <summary>Abstract</summary>
+          <p>{% if item.brief %}<em>Brief summary.</em> {% endif %}{{ abstract | escape }}</p>
+        </details>
+      {% endif %}
+      <details class="citation">
+        <summary>BibTeX</summary>
+        <textarea rows="7" aria-label="BibTeX for {{ item.id }}" readonly spellcheck="false">{{ item.bibtex | escape }}</textarea>
+      </details>
+    </article>
   {% endfor %}
-</ol>
-{% endif %}
+</div>
 
-<h2 id="publications-list"><strong>Publications</strong></h2>
-<p><small>+: Co-first; *: Corresponding author</small></p>
-
-{% for sec in pg.publications %}
-<h3>{{ sec.title }}</h3>
-<ol>
-  {% for item in sec.items %}
-  <li>
-    <span>{{ item.authors_html }}</span>
-    {% if item.title_url %}
-    <a href="{{ item.title_url }}">{{ item.title }}</a>{% else %}<span>{{ item.title }}</span>{% endif %},
-    <span>{{ item.venue_html }}</span>.
-    {% for l in item.links %} [<a href="{{ l.url }}">{{ l.label }}</a>]{% endfor %}
-  </li>
-  {% endfor %}
-</ol>
-{% endfor %}
-
-{% endif %}
+<dialog id="figure-viewer" aria-labelledby="figure-title" aria-describedby="figure-caption">
+  <form method="dialog">
+    <strong id="figure-title"></strong>
+    <button aria-label="Close figure" autofocus>Close ×</button>
+  </form>
+  <a class="full-image" target="_blank" rel="noopener" aria-label="Open full-resolution figure in a new tab"></a>
+  <p id="figure-caption"></p>
+  <nav aria-label="Figure links">
+    <a class="original" target="_blank" rel="noopener">Full resolution ↗</a>
+    <a class="source-page" target="_blank" rel="noopener"></a>
+  </nav>
+</dialog>

@@ -2,91 +2,117 @@
 # title_url: primary link on the paper title; pdf/supp/code: extra bracket links like the old site.
 
 zhang2026radish:
+  abstract_brief: >-
+    RADISH uses historical controls to inform randomized trials. It allows the amount of
+    borrowing to vary with participant characteristics, so that differences between historical
+    and concurrent controls can be assessed locally.
+  area: Clinical trial
+  pdf: https://arxiv.org/pdf/2611.19968
   title_url: "https://arxiv.org/abs/2611.19968"
   status: "submitted"
 
 jin2026conformal:
+  area: Statistical methodology
   status: "submitted"
 
 jin2026uncertainty:
+  title_url: https://arxiv.org/abs/2612.27748
+  pdf: https://arxiv.org/pdf/2612.27748
+  abstract_brief: >-
+    Reconstruction errors in accelerated MRI can affect estimates of regional brain
+    volumes and left–right asymmetry. We use multivariate conformal prediction to
+    quantify uncertainty in these measurements jointly and test whether prediction
+    sets maintain their intended coverage in a new population.
+  area: Neuroimaging
   status: "submitted"
 
 tan2026dynamic:
+  area: Statistical methodology
   status: "submitted"
 
 cai2027conformal:
+  abstract_brief: >-
+    We use diffusion models to estimate potential outcome distributions from observational data.
+    Conformal inference then yields intervals for individual treatment effects. The method uses
+    propensity scores and local covariate information to account for distribution shifts.
+  home_label: Biometrics
+  pdf: https://arxiv.org/pdf/2408.01582
   title_url: "https://arxiv.org/abs/2408.01582"
 
 
 jin2024bayesian:
-  title_url: "http://jinhuaqing.github.io/files/2024_IMAG_SGM-FC.pdf"
+  title_url: "/files/2024_IMAG_SGM-FC.pdf"
   code: "https://github.com/JINhuaqing/SBI-SGM-FC_paper"
   links:
     - { label: "A clean implementation", url: "https://github.com/JINhuaqing/SBI-SGM-clean" }
     - { label: "Impact Statement of the journal", url: "https://direct.mit.edu/imag/pages/impact-statement" }
 
 jin2023dynamic:
-  title_url: "http://jinhuaqing.github.io/files/2023_NeuroImage_TVDNAD.pdf"
+  title_url: "/files/2023_Neuroimage_TVDNAD.pdf"
   code: "https://github.com/JINhuaqing/TVDN-AD"
 
 jin2023bayesian1:
-  title_url: "http://jinhuaqing.github.io/files/2023_NeuroImage_SBI_SGM.pdf"
+  title_url: "/files/2023_NeuroImage_SBI_SGM.pdf"
   code: "https://github.com/JINhuaqing/SBI-SGM"
   links:
-    - { label: "Link", url: "https://authors.elsevier.com/sd/article/S1053-8119(23)00429-9" }
+    - { label: "Publisher", url: "https://authors.elsevier.com/sd/article/S1053-8119(23)00429-9" }
 
 jiang2022time:
-  title_url: "http://jinhuaqing.github.io/files/2022_NeuroImage_TVDN.pdf"
+  title_url: "/files/2022_NeuroImage_TVDN.pdf"
   code: "https://github.com/JINhuaqing/TVDN"
 
 jin2025high:
+  pdf: /files/2025_biostat_HDF.pdf
   title_url: "https://doi.org/10.1093/biostatistics/kxaf050"
 
 jin2022matrix:
-  title_url: "http://jinhuaqing.github.io/files/2022_JMLR_MNAR.pdf"
+  title_url: "/files/2022_JMLR_MNAR.pdf"
 
 jin2022bayesian:
-  title_url: "http://jinhuaqing.github.io/files/2022_Technometrics_Mulseq.pdf"
+  supp: /files/2022_Technometrics_Mulseq_supp.pdf
+  title_url: "/files/2022_Technometrics_Mulseq.pdf"
 
 jin2023bayesian:
-  title_url: "http://jinhuaqing.github.io/files/2023_SIM_CAHB.pdf"
+  title_url: "/files/2023_SIM_CAHB.pdf"
   code: "https://github.com/JINhuaqing/HistTrial"
-  supp: "http://jinhuaqing.github.io/files/2023_SIM_CAHB_supp.pdf"
+  supp: "/files/2023_SIM_CAHB_supp.pdf"
 
 jin2023time:
-  title_url: "http://jinhuaqing.github.io/files/2023_PharmStat_TITE_CFO.pdf"
-  supp: "http://jinhuaqing.github.io/files/2023_PharmStat_TITE_CFO_supp.pdf"
+  title_url: "/files/2023_PharmStat_TITE_CFO.pdf"
+  supp: "/files/2023_PharmStat_TITE_CFO_supp.pdf"
 
 jin2022approximate:
-  title_url: "http://jinhuaqing.github.io/files/2022_SMMR_ABC.pdf"
-  supp: "http://jinhuaqing.github.io/files/2022_SMMR_ABC_supp.pdf"
+  title_url: "/files/2022_SMMR_ABC.pdf"
+  supp: "/files/2022_SMMR_ABC_supp.pdf"
 
 jin2022cfo:
-  title_url: "http://jinhuaqing.github.io/files/2022_SMMR_CFO.pdf"
-  supp: "http://jinhuaqing.github.io/files/2022_SMMR_CFO_supp.pdf"
+  home_label: SMMR · 2022
+  title_url: "/files/2022_SMMR_CFO.pdf"
+  supp: "/files/2022_SMMR_CFO_supp.pdf"
   code: "https://github.com/JINhuaqing/CFO"
 
 jin2021unit:
-  title_url: "http://jinhuaqing.github.io/files/2021_SIM_UIP.pdf"
+  code: https://github.com/JINhuaqing/UIP
+  title_url: "/files/2021_SIM_UIP.pdf"
 
 jin2020bayesian:
-  title_url: "http://jinhuaqing.github.io/files/2020_SIM_BETEC.pdf"
+  title_url: "/files/2020_SIM_BETEC.pdf"
   code: "https://github.com/JINhuaqing/BETEC"
 
 wang2023two:
-  title_url: "http://jinhuaqing.github.io/files/2023_FO_2dCFO.pdf"
+  title_url: "/files/2023_FO_2dCFO.pdf"
 
 du2022deep:
-  title_url: "http://jinhuaqing.github.io/files/2022_ICBD_RLPhaseI.pdf"
+  title_url: "/files/2022_ICBD_RLPhaseI.pdf"
 
 zhang2021efficacy:
-  title_url: "http://jinhuaqing.github.io/files/2021_FPH_MetaCovid.pdf"
+  title_url: "/files/2021_FPH_MetaCovid.pdf"
 
 yin2020statistical:
-  title_url: "http://jinhuaqing.github.io/files/2020_JPH_Issue.pdf"
+  title_url: "/files/2020_JPH_Issue.pdf"
 
 yin2020comparison:
-  title_url: "http://jinhuaqing.github.io/files/2020_JPH_Ningbo.pdf"
+  title_url: "/files/2020_JPH_Ningbo.pdf"
 
 lam2020variable:
-  title_url: "http://jinhuaqing.github.io/files/2020_SII_MCPT.pdf"
+  title_url: "/files/2020_SII_MCPT.pdf"

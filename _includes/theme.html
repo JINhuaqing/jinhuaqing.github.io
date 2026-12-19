@@ -1,0 +1,47 @@
+<script>
+(() => {
+  const key = 'homepage-theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  let preference;
+  let button;
+
+  function apply() {
+    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    meta.content = dark ? '#14201e' : '#fbf9f2';
+    if (button) {
+      button.setAttribute('aria-pressed', String(dark));
+      button.title = root.lang === 'zh-CN'
+        ? (dark ? '切换到日间模式' : '切换到夜间模式')
+        : (dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+
+  function restore() {
+    try { preference = localStorage.getItem(key); } catch { /* Storage may be blocked. */ }
+    apply();
+  }
+
+  // Set the palette before the stylesheet loads and refresh cached pages on back/forward.
+  restore();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restore();
+  });
+  system.addEventListener('change', apply);
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) restore();
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    button = document.querySelector('.theme-toggle');
+    button.addEventListener('click', () => {
+      preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply();
+      try { localStorage.setItem(key, preference); } catch { /* Keep the change for this page. */ }
+    });
+    apply();
+    button.hidden = false;
+  });
+})();
+</script>

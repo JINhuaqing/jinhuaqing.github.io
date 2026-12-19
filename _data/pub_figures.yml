@@ -1,0 +1,159 @@
+# PDF page numbers are one-based. Crop edges in points from the top left (left, top, right, bottom).
+yin2020statistical:
+  page: 5
+  number: 1
+  crop: [54, 446, 544, 730]
+  caption: >-
+    Shaded areas show restricted mean times to improvement at days 7, 14 and 28 for the lopinavir–ritonavir and standard care groups.
+
+yin2020comparison:
+  page: 4
+  number: 2
+  crop: [62, 196, 546, 560]
+  caption: >-
+    Average numbers of contacts for symptomatic and asymptomatic cases, with the permutation distribution of the difference below.
+
+lam2020variable:
+  page: 8
+  number: 7
+  crop: [64, 62, 332, 412]
+  caption: >-
+    Estimated probabilities of six wind speed categories in the three segments identified in the tropical cyclone record.
+
+jin2020bayesian:
+  page: 8
+  number: 1
+  crop: [50, 42, 542, 480]
+  caption: >-
+    Posterior distributions of the response probability under BETEC and δ-BETEC at two trial decision points.
+
+zhang2021efficacy:
+  page: 6
+  number: 2
+  crop: [100, 66, 496, 674]
+  caption: >-
+    Mortality odds ratios and credible intervals for COVID-19 treatments compared with standard care in the network meta-analysis.
+
+jin2021unit:
+  page: 10
+  number: 2
+  crop: [40, 42, 558, 426]
+  caption: >-
+    How the amount of information borrowed and the weights assigned to two historical datasets change as the current population mean varies.
+
+du2022deep:
+  page: 4
+  number: 1
+  crop: [108, 142, 502, 378]
+  caption: >-
+    The reinforcement learning agent combines a statistical model with simulated trial outcomes to locate the target bandit arm.
+
+jin2022matrix:
+  page: 13
+  number: 1
+  crop: [102, 82, 514, 474]
+  caption: >-
+    Estimation errors for regression coefficients and the low-rank matrix under three approaches to missing data in linear models.
+
+jiang2022time:
+  page: 9
+  number: 6
+  crop: [32, 50, 566, 364]
+  caption: >-
+    Brain state transitions detected in resting-state MEG, with changing frequencies and spatial patterns estimated by TVDN.
+
+jin2022approximate:
+  page: 11
+  number: 4
+  crop: [102, 208, 480, 406]
+  caption: >-
+    Dose assignments and toxicity outcomes by cohort in a representative trial using approximate Bayesian computation.
+
+jin2022cfo:
+  page: 3
+  number: 1
+  crop: [68, 480, 538, 708]
+  caption: >-
+    Posterior toxicity distributions for the current dose and its two neighbors. The vertical line marks the target toxicity rate.
+
+jin2022bayesian:
+  page: 10
+  number: 5
+  crop: [48, 282, 564, 448]
+  caption: >-
+    Change points detected in eight wind turbine signals, shown alongside the time windows marked in red.
+
+wang2023two:
+  page: 8
+  number: 3
+  crop: [118, 82, 480, 314]
+  caption: >-
+    How cohort size and total sample size affect selection of the maximum tolerated dose combination across 14 scenarios.
+
+jin2023bayesian1:
+  page: 4
+  number: 1
+  crop: [56, 50, 538, 506]
+  caption: >-
+    The spectral graph model links structural connectivity to brain oscillations. The lower panel shows the simulation-based inference workflow.
+
+jin2023dynamic:
+  page: 4
+  number: 4
+  crop: [82, 350, 512, 532]
+  caption: >-
+    Regional effects from regularized logistic regression and ROC curves comparing models for distinguishing Alzheimer’s disease from controls.
+
+jin2023time:
+  page: 6
+  number: 1
+  crop: [38, 44, 558, 272]
+  caption: >-
+    A simulated phase I trial showing dose assignments, delayed toxicities and pauses in enrollment under TITE-CFO.
+
+jin2023bayesian:
+  page: 11
+  number: 2
+  crop: [40, 492, 558, 666]
+  caption: >-
+    Estimation error, power and allocation to the experimental arm as the discrepancy between historical and concurrent controls varies.
+
+jin2024bayesian:
+  page: 12
+  number: 3
+  crop: [138, 52, 474, 410]
+  caption: >-
+    Functional connectivity in four frequency bands. The columns show band-specific model estimates, empirical MEG connectivity and estimates using shared parameters.
+
+jin2025high:
+  page: 9
+  number: 2
+  crop: [72, 46, 450, 362]
+  caption: >-
+    Brain regions identified by high-dimensional hypothesis testing, estimated effects across frequencies and ROC curves comparing prediction methods.
+
+cai2027conformal:
+  page: 17
+  number: 2
+  crop: [82, 74, 558, 258]
+  source: https://arxiv.org/pdf/2408.01582v1
+  caption: >-
+    Coverage and length of individual treatment effect intervals under heteroscedastic noise across three error distributions and two covariate dimensions.
+
+zhang2026radish:
+  page: 30
+  number: 2
+  crop: [64, 78, 552, 448]
+  source: https://arxiv.org/pdf/2611.19968v1
+  caption: >-
+    Error, calibrated power, borrowing weights and control allocation as the conflict between historical and concurrent controls increases.
+
+jin2026uncertainty:
+  page: 2
+  number: 1
+  crop: [110, 60, 505, 384]
+  source: https://arxiv.org/pdf/2612.27748v1
+  caption: >-
+    The standard MRI workflow reconstructs and segments brain images. The proposed
+    workflow adds a joint prediction set for brain volume metrics and a test of
+    whether coverage holds for new data.

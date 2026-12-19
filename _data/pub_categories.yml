@@ -1,6 +1,12 @@
 # Citation keys per section. Must match bibliography/*.bib entry IDs.
 # Display order is newest year first (scripts/bib_to_jekyll.py).
 # Papers from the same year keep the order listed here.
+# The selected keys control the homepage and Selected view.
+selected:
+  - jin2023dynamic
+  - cai2027conformal
+  - jin2022cfo
+
 manuscripts:
   - zhang2026radish
   - jin2026conformal

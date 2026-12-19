@@ -26,41 +26,30 @@ def initials(given: str) -> str:
     return "".join(t[0] + "." for t in tokens)
 
 
-def format_one_author(author: str) -> str:
-    author = author.strip()
-    co = False
-    cor = False
-    m = re.match(r"^(.+?)\+,\s*(.+)$", author)
-    if m:
-        family, given = m.group(1).strip(), m.group(2).strip()
-        co = True
-    else:
-        m = re.match(r"^(.+?)\*,\s*(.+)$", author)
-        if m:
-            family, given = m.group(1).strip(), m.group(2).strip()
-            cor = True
+def format_authors(raw: str) -> tuple[str, list[str]]:
+    """Render the byline and record Huaqing Jin's roles from the same author list."""
+    byline = []
+    roles = []
+    for author in re.split(r"\s+and\s+", raw.strip(), flags=re.IGNORECASE):
+        family, comma, given = author.partition(",")
+        if not comma:
+            if author.casefold() != "huaqing jin":
+                byline.append(html.escape(author))
+                continue
+            family, given = "Jin", "Huaqing"
+        family, given = family.strip(), given.strip()
+        name = family.rstrip("+*")
+        markers = family[len(name):]
+        if name.casefold() == "jin" and given.casefold().startswith("huaqing"):
+            body = "<strong>Jin, H.</strong>"
+            if not byline or "+" in markers:
+                roles.append("first")
+            if "*" in markers:
+                roles.append("corresponding")
         else:
-            m = re.match(r"^([^,]+),\s*(.+)$", author)
-            if not m:
-                return html.escape(author)
-            family, given = m.group(1).strip(), m.group(2).strip()
-
-    ini = initials(given)
-    is_jin = family.lower() == "jin" and given.lower().startswith("huaqing")
-    if is_jin:
-        body = "<strong>Jin, H.</strong>"
-    else:
-        body = f"{html.escape(family)}, {html.escape(ini)}"
-    if co:
-        body += "<sup>+</sup>"
-    if cor:
-        body += "<sup>*</sup>"
-    return body
-
-
-def format_authors(raw: str) -> str:
-    parts = re.split(r"\s+and\s+", raw.replace("\n", " "))
-    return ", ".join(format_one_author(p) for p in parts if p.strip())
+            body = f"{html.escape(name)}, {html.escape(initials(given))}"
+        byline.append(body + "".join(f"<sup>{mark}</sup>" for mark in markers))
+    return ", ".join(byline), roles
 
 
 def venue_parts(entry: dict) -> tuple[str, str]:
@@ -142,30 +131,49 @@ def load_all_entries() -> dict[str, dict]:
     return out
 
 
-def build_item(key: str, entries: dict[str, dict], overrides: dict) -> dict | None:
+def citation(entry: dict, doi: str, url: str) -> str:
+    """Export bibliographic fields, excluding CV annotations and author role markers."""
+    fields = {k: entry[k] for k in (
+        "author", "title", "journal", "booktitle", "year", "month", "volume",
+        "number", "pages", "publisher", "organization", "issn"
+    ) if entry.get(k)}
+    fields["author"] = re.sub(r"[+*]+(?=,)", "", fields.get("author", ""))
+    if doi:
+        fields["doi"] = doi
+    elif url:
+        fields["url"] = url
+    entry_type = entry["ENTRYTYPE"]
+    if entry_type == "article" and not fields.get("journal"):
+        entry_type = "unpublished"
+        fields["note"] = "Manuscript"
+    lines = [f"@{entry_type}{{{entry['ID']},"]
+    lines.extend(f"  {k} = {{{v}}}," for k, v in fields.items())
+    return "\n".join(lines + ["}"])
+
+
+def build_item(key: str, entries: dict[str, dict], overrides: dict, area: str) -> dict | None:
     k = key.lower()
     if k not in entries:
         print(f"Warning: missing bib entry for key {key!r}", file=sys.stderr)
         return None
     e = entries[k]
     ovr = overrides.get(k, overrides.get(key, {}))
-    auth = format_authors(e.get("author", ""))
+    auth, roles = format_authors(e.get("author", ""))
     title = html.escape(re.sub(r"\{([^}]+)\}", r"\1", e.get("title", "").replace("\n", " ")))
     journal, volpages = venue_parts(e)
     journal_esc = html.escape(journal)
     year = str(e.get("year", "")).strip()
-    title_url = ovr.get("title_url") or e.get("url") or e.get("doi")
-    if title_url and str(title_url).startswith("10."):
-        title_url = "https://doi.org/" + str(title_url)
+    doi = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", ovr.get("doi") or e.get("doi", "").strip())
+    doi_url = f"https://doi.org/{doi}" if doi else ""
+    url = (ovr.get("title_url") or e.get("url") or doi_url).replace(r"\_", "_")
+    pdf = ovr.get("pdf") or (url if url.lower().endswith(".pdf") else "")
     status = ovr.get("status", "").strip()
-
-    links: list[dict[str, str]] = []
-    if ovr.get("pdf"):
-        links.append({"label": "PDF", "url": str(ovr["pdf"])})
-    if ovr.get("supp"):
-        links.append({"label": "Supp", "url": str(ovr["supp"])})
-    if ovr.get("code"):
-        links.append({"label": "Code", "url": str(ovr["code"])})
+    abstract = ovr.get("abstract_brief") or e.get("abstract", "")
+    links = []
+    for label, href in (("PDF", pdf), ("Code", ovr.get("code")),
+                        ("Supplement", ovr.get("supp")), ("DOI", doi_url)):
+        if href:
+            links.append({"label": label, "url": href})
     for extra in ovr.get("links") or []:
         if isinstance(extra, dict) and extra.get("url"):
             links.append({"label": str(extra.get("label", "link")), "url": str(extra["url"])})
@@ -174,7 +182,7 @@ def build_item(key: str, entries: dict[str, dict], overrides: dict) -> dict | No
     if journal_esc:
         venue_bits.append(f"<em>{journal_esc}</em>")
     if volpages:
-        venue_bits.append(html.escape(volpages))
+        venue_bits.append(html.escape(volpages.replace("--", "–")))
     if year:
         venue_bits.append(html.escape(year))
     venue_html = ", ".join(venue_bits)
@@ -182,8 +190,15 @@ def build_item(key: str, entries: dict[str, dict], overrides: dict) -> dict | No
     return {
         "id": k,
         "authors_html": auth,
+        "author_roles": roles,
         "title": title,
-        "title_url": title_url or None,
+        "title_url": url or pdf or None,
+        "year": year,
+        "area": ovr.get("area", area),
+        "home_label": ovr.get("home_label") or " · ".join(filter(None, (journal, year))),
+        "abstract": " ".join(abstract.split()),
+        "brief": bool(ovr.get("abstract_brief")),
+        "bibtex": citation(e, doi, url if not url.startswith("/") else ""),
         "venue_html": venue_html,
         "status": status or None,
         "links": links,
@@ -202,7 +217,7 @@ def main() -> None:
 
     manuscripts = []
     for key in sort_keys_newest_first(cats.get("manuscripts", []), entries):
-        item = build_item(key, entries, overrides_all)
+        item = build_item(key, entries, overrides_all, "Manuscripts")
         if item:
             manuscripts.append(item)
 
@@ -211,11 +226,16 @@ def main() -> None:
         title = block.get("title", "")
         items = []
         for key in sort_keys_newest_first(block.get("keys", []), entries):
-            item = build_item(key, entries, overrides_all)
+            item = build_item(key, entries, overrides_all, title)
             if item:
                 items.append(item)
         pub_sections.append({"title": title, "items": items})
 
+    ids = {item["id"] for group in pub_sections for item in group["items"]}
+    ids.update(item["id"] for item in manuscripts)
+    missing = set(cats.get("selected", [])) - ids
+    if missing:
+        raise ValueError(f"Unknown selected papers: {sorted(missing)}")
     out_doc = {"manuscripts": manuscripts, "publications": pub_sections}
     with open(OUT, "w", encoding="utf-8") as f:
         yaml.dump(

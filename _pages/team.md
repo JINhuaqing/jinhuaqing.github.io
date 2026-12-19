@@ -1,8 +1,6 @@
 ---
-layout: single
 title: "Team"
 permalink: /team/
-author_profile: true
 ---
 
 ## Graduate students
