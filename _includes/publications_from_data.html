@@ -7,16 +7,15 @@
   <form id="filters" role="search" hidden>
     <div class="scope" role="group" aria-label="Publication list">
       <button type="button" data-scope="all" aria-pressed="true">All publications</button>
-      <button type="button" data-scope="selected" aria-pressed="false">Selected</button>
+      <button type="button" data-scope="manuscripts" aria-pressed="false">Manuscripts</button>
     </div>
     <div class="fields">
       <label class="query">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
         <input type="search" name="q" aria-label="Search publications" placeholder="Search publications…" autocomplete="off">
       </label>
-      <select name="year" aria-label="Year or manuscript status">
+      <select name="year" aria-label="Year">
         <option value="">All years</option>
-        <option value="manuscript">Manuscript</option>
         {% for year in years %}<option>{{ year }}</option>{% endfor %}
       </select>
       <select name="area" aria-label="Research area">
@@ -37,7 +36,7 @@
     {% assign abstract = site.data.pub_abstracts[item.id] | default: item.abstract %}
     <article id="{{ item.id }}" class="paper" data-year="{{ item.year }}"
       {% if pg.manuscripts contains item %}data-manuscript{% endif %}
-      data-roles="{{ item.author_roles | join: ' ' }}" data-area="{{ item.area | escape }}"{% for key in site.data.pub_categories.selected %}{% if key == item.id %} data-selected="{{ forloop.index }}"{% endif %}{% endfor %}>
+      data-roles="{{ item.author_roles | join: ' ' }}" data-area="{{ item.area | escape }}">
       <div class="paper-body">
         <div class="byline">{{ item.area | escape }}{% if item.status %} · Manuscript · {{ item.status | escape }}{% endif %}</div>
         <h2>{% if item.title_url %}<a href="{{ item.title_url | relative_url | escape }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h2>

@@ -157,3 +157,13 @@ jin2026uncertainty:
     The standard MRI workflow reconstructs and segments brain images. The proposed
     workflow adds a joint prediction set for brain volume metrics and a test of
     whether coverage holds for new data.
+
+tan2026dynamic:
+  page: 28
+  number: 4
+  crop: [76, 74, 535, 378]
+  source: https://arxiv.org/pdf/2612.33898v1
+  caption: >-
+    The first DyMa-N component and its group difference across frequencies,
+    the effect of removing each frequency band on clustering, and the absolute
+    weights of brain regions in the MEG analysis.

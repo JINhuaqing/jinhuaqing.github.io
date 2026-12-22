@@ -47,12 +47,27 @@ This repository follows the usual **user site** pattern: **`username.github.io`*
 
 The workflow [`.github/workflows/jekyll.yml`](.github/workflows/jekyll.yml) runs on pushes and pull requests: it installs Ruby and Python, runs `python scripts/bib_to_jekyll.py` after `pip install`, checks that [`_data/publications_generated.yml`](_data/publications_generated.yml) matches the committed file (`git diff --exit-code`), then runs `bundle exec jekyll build`. A failing workflow means the site would not build cleanly; fix errors before merging.
 
+## Talks
+
+Edit [`_pages/talks.md`](_pages/talks.md) directly. Add a new talk after the closing `---` of the front matter, keeping the blank lines around the list.
+
+```html
+<details class="talk" markdown="1">
+<summary>Talk title</summary>
+
+- Conference or institution, City, Country, YYYY-MM
+
+</details>
+```
+
+For a repeat talk, add a bullet under its existing title. Put the newest appearance first and move the block so that titles are ordered by their most recent appearance. The page follows the file order. No `make pubs` step is needed for talks.
+
 ## Publications (BibTeX)
 
 Sources:
 
 - [`bibliography/publications.bib`](bibliography/publications.bib) and [`bibliography/manuscripts.bib`](bibliography/manuscripts.bib) — edit these to add or change papers.
-- [`_data/pub_categories.yml`](_data/pub_categories.yml) — research sections, manuscripts and the ordered `selected` list shared by the homepage and Publications.
+- [`_data/pub_categories.yml`](_data/pub_categories.yml) — the All publications tab lists entries under `publications`, and the Manuscripts tab lists entries under `manuscripts`. The ordered `selected` list controls highlights on both homepages.
 - [`_data/pub_overrides.yml`](_data/pub_overrides.yml) — optional PDF, supplement, code, and extra links keyed by BibTeX entry ID. A local `title_url` ending in `.pdf` doubles as the PDF link. Use `pdf` when the title goes to a different page. Use `area` to classify a manuscript and `home_label` to shorten a journal label.
 - [`_data/pub_abstracts.yml`](_data/pub_abstracts.yml) — full text extracted from local paper PDFs, keyed by citation ID. This takes priority over the BibTeX abstract. Use `abstract_brief` in the overrides for a labeled summary when the full abstract is unavailable. The Abstract control appears only when there is text to display.
 

@@ -14,52 +14,61 @@
     text: normalize([...node.querySelectorAll('.byline, h2, .authors, .venue, .abstract p, textarea')]
       .map(element => element.textContent).join(' ')),
     roles: node.dataset.roles.split(' '),
-    selected: Number(node.dataset.selected)
+    manuscript: node.hasAttribute('data-manuscript')
   }));
+  let manuscriptsOnly = false;
+  let list = papers;
 
   function filter() {
     const keywords = normalize(q.value.trim()).split(/\s+/);
-    const selectedOnly = form.querySelector('[data-scope=selected]').getAttribute('aria-pressed') === 'true';
     let total = 0;
-    for (const { node, text, roles, selected } of papers) {
-      const matchesYear = year.value === 'manuscript'
-        ? node.hasAttribute('data-manuscript')
-        : !year.value || node.dataset.year === year.value;
-      node.hidden = (selectedOnly && !selected)
-        || !matchesYear
+    for (const { node, text, roles } of list) {
+      node.hidden = (year.value && node.dataset.year !== year.value)
         || (area.value && node.dataset.area !== area.value)
         || (authorship.value && !roles.includes(authorship.value))
         || !keywords.every(word => text.includes(word));
       if (!node.hidden) total++;
     }
-    count.textContent = total + ' of ' + papers.length + ' publications';
+    count.textContent = total + ' of ' + list.length + (manuscriptsOnly ? ' manuscripts' : ' publications');
     empty.hidden = total !== 0;
-    clear.disabled = !(q.value || year.value || area.value || authorship.value || selectedOnly);
+    clear.disabled = !(q.value || year.value || area.value || authorship.value);
   }
 
   function setScope(scope) {
-    const ordered = scope === 'selected'
-      ? [...papers].sort((a, b) => (a.selected || Infinity) - (b.selected || Infinity))
-      : papers;
-    const library = document.querySelector('#library');
-    ordered.forEach(({node}) => library.append(node));
+    manuscriptsOnly = scope === 'manuscripts';
     scopes.forEach(button => button.setAttribute('aria-pressed', button.dataset.scope === scope));
+    list.forEach(({ node }) => { node.hidden = true; });
+    list = papers.filter(paper => paper.manuscript === manuscriptsOnly);
+    for (const field of [year, area]) {
+      const available = new Set(list.map(paper => paper.node.dataset[field.name]));
+      for (const option of field.options) {
+        option.hidden = option.disabled = !!option.value && !available.has(option.value);
+      }
+      if (!available.has(field.value)) field.value = '';
+    }
     filter();
   }
   function switchList(scope) {
     setScope(scope);
-    history.replaceState(null, '', location.pathname + location.search + (scope === 'selected' ? '#selected' : ''));
+    history.replaceState(null, '', location.pathname + location.search + (manuscriptsOnly ? '#manuscripts' : ''));
   }
   scopes.forEach(button => button.addEventListener('click', () => switchList(button.dataset.scope)));
   form.addEventListener('input', filter);
   form.addEventListener('submit', event => event.preventDefault());
   clear.addEventListener('click', () => {
     form.reset();
-    switchList('all');
+    filter();
     q.focus();
   });
   form.hidden = false;
-  setScope(location.hash === '#selected' ? 'selected' : 'all');
+  function syncScope() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const manuscript = id === 'manuscripts' || id === 'manuscript' || target?.hasAttribute('data-manuscript');
+    setScope(manuscript ? 'manuscripts' : 'all');
+  }
+  window.addEventListener('hashchange', syncScope);
+  syncScope();
 
   for (const { node } of papers) {
     const copy = node.querySelector('.copy');

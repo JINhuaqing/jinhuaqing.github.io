@@ -27,6 +27,13 @@ jin2026uncertainty:
   status: "submitted"
 
 tan2026dynamic:
+  title_url: https://arxiv.org/abs/2612.33898
+  pdf: https://arxiv.org/pdf/2612.33898
+  abstract_brief: >-
+    Dynamic manifold learning models how the low-dimensional structure of multichannel
+    signals changes over time or frequency. In an analysis of MEG recordings, the method
+    identified frequency bands and brain regions that helped distinguish participants
+    with Alzheimer’s disease from cognitively normal controls.
   area: Statistical methodology
   status: "submitted"
 

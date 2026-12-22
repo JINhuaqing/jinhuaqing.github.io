@@ -6,6 +6,7 @@ permalink: /talks/
 <details class="talk" markdown="1">
 <summary>From Brain Signals to Brain Function Mechanisms: Modeling Neurodegenerative Diseases</summary>
 
+- Beijing Anzhen Hospital, Beijing, China (in Chinese), 2026-12
 - Tianjin Huanhu Hospital, Tianjin, China (in Chinese), 2026-11
 
 </details>

@@ -32,7 +32,7 @@ pdftotext -f 1 -l 1 "$work/paper.pdf" -
 
 ## Populate site data
 
-- In `_data/pub_categories.yml`, assign each publication to exactly one existing research section based on its main contribution. Use `manuscripts` for work under review and set the research `area` for filtering in `_data/pub_overrides.yml`. Keep the ordered `selected` list unchanged unless asked. The homepage and Selected view share it.
+- In `_data/pub_categories.yml`, assign each publication to exactly one existing research section based on its main contribution. Use `manuscripts` for work under review and set the research `area` for filtering in `_data/pub_overrides.yml`. Keep the ordered `selected` list for both homepages unchanged unless asked.
 - Keep bibliographic fields in BibTeX. Verify missing DOI, journal, publication details and status from primary sources. Never infer acceptance from a preprint. Retain existing author order, protected capitalization and useful links.
 - In `_data/pub_overrides.yml`, set `title_url` and, where available, `pdf`, `supp`, `code` and extra `links`. A title URL ending in `.pdf` already creates a PDF action. For a DOI landing page or extensionless PDF, specify the PDF separately. Use root-relative URLs for local files. Verify code and supplements belong to the same work.
 - Check the abstract in the entry against the paper. Prefer an accurate full abstract from the supplied paper in `_data/pub_abstracts.yml` when needed. Repair column interleaving, accidental line breaks, ligatures and math transcription errors. For an online source, use a concise original summary in `abstract_brief` if the full text cannot be reproduced. Remove a stale brief when adding a full abstract so the label remains accurate. Never present a one-line CV note as the paper's full abstract.
@@ -60,5 +60,5 @@ Render only the affected keys. Inspect both WebPs in `images/papers/` and adjust
 
 ## Verify and report
 
-- Compare the regenerated records with the requested inputs, including publication year, author markers and clean exported BibTeX. Check local link case, PDF page destinations, the generated HTML and the actual thumbnail and enlarged image. Confirm search and filters find each affected item and that the figure viewer works at desktop and phone widths. Recheck Selected and the homepage if affected. Verify a second generation is stable.
+- Compare the regenerated records with the requested inputs, including publication year, author markers and clean exported BibTeX. Check local link case, PDF page destinations, the generated HTML and the actual thumbnail and enlarged image. Confirm search and filters find each affected item and that the figure viewer works at desktop and phone widths. Verify that All publications and Manuscripts match their respective categories without overlap. Recheck both homepages if affected. Verify a second generation is stable.
 - Review the diff and untracked files. Keep scratch PDFs, contact sheets and temporary builds outside the repository. Report updated keys, category, verified source and version, chosen figure and page, validation and unresolved gaps. Leave commit, push and deployment to explicit requests.
