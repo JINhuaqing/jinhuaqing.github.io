@@ -3,9 +3,9 @@
 # Papers from the same year keep the order listed here.
 # The selected keys control the highlights on both homepages.
 selected:
-  - jin2023dynamic
-  - cai2027conformal
-  - jin2022cfo
+  - tan2026dynamic
+  - jiang2022time
+  - jin2021unit
 
 manuscripts:
   - zhang2026radish
@@ -21,7 +21,7 @@ publications:
       - jin2023dynamic
       - jin2023bayesian1
       - jiang2022time
-  - title: "Statistical methodology"
+  - title: "Statistical methods"
     keys:
       - cai2027conformal
       - jin2022bayesian

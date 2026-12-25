@@ -3,11 +3,46 @@
 {% for group in pg.publications %}{% assign papers = papers | concat: group.items %}{% endfor %}
 {% assign years = papers | map: "year" | uniq | sort | reverse %}
 {% assign areas = papers | map: "area" | uniq | sort %}
+<section id="research" aria-label="Research overview" hidden>
+  <div class="metrics">
+    <button type="button" data-metric="all"><strong></strong>Publications</button>
+    <button type="button" data-metric="manuscripts"><strong></strong>Manuscripts</button>
+    <button type="button" data-metric="first"><strong></strong>First/Co-first</button>
+    <button type="button" data-metric="corresponding"><strong></strong>Corresponding</button>
+  </div>
+  <div class="timeline-heading">
+    <h2 id="timeline-title">Research timeline</h2>
+    <div class="timeline-modes" role="group" aria-label="Group papers">
+      <label><input type="radio" name="grouping" value="area" checked>By area</label>
+      <label><input type="radio" name="grouping" value="role">By role</label>
+    </div>
+    <button type="button" id="timeline-toggle" aria-controls="timeline" aria-expanded="true" aria-label="Collapse research timeline">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+        <path d="M3 12 9 6 15 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+  <div id="timeline" aria-labelledby="timeline-title" role="group">
+    <div class="timeline-scroll">
+      <div class="timeline-chart">
+        <div class="timeline-rows"></div>
+        <div class="timeline-plot"></div>
+        <div class="timeline-years"></div>
+      </div>
+    </div>
+    <div class="timeline-key">
+      <span>Published</span><span class="unpublished">Manuscript</span>
+      <span class="dual-role" hidden>First/co-first and corresponding</span>
+    </div>
+  </div>
+  <div id="research-tip" role="tooltip" hidden></div>
+</section>
 <div id="library">
-  <form id="filters" role="search" hidden>
+  <form id="filters" role="search" aria-label="Filter papers" tabindex="-1" hidden>
     <div class="scope" role="group" aria-label="Publication list">
       <button type="button" data-scope="all" aria-pressed="true">All publications</button>
       <button type="button" data-scope="manuscripts" aria-pressed="false">Manuscripts</button>
+      <button type="button" data-scope="combined" aria-pressed="false" hidden>Both lists</button>
     </div>
     <div class="fields">
       <label class="query">
@@ -26,15 +61,19 @@
         <option value="">All author roles</option>
         <option value="corresponding">Corresponding author</option>
         <option value="first">First or co-first author</option>
+        <option value="other">Other author</option>
       </select>
     </div>
-    <div class="results"><span role="status" id="result-count"></span><button type="button" id="clear">Clear filters</button></div>
+    <div class="results">
+      <span role="status" id="result-count"></span>
+      <button type="button" id="clear">Clear filters</button>
+    </div>
   </form>
   <p class="legend"><sup>+</sup> Co-first author &nbsp; · &nbsp; <sup>*</sup> Corresponding author</p>
   <p id="empty" hidden>No matching publications. Try another keyword or clear the filters.</p>
   {% for item in papers %}
     {% assign abstract = site.data.pub_abstracts[item.id] | default: item.abstract %}
-    <article id="{{ item.id }}" class="paper" data-year="{{ item.year }}"
+    <article id="{{ item.id }}" class="paper" data-year="{{ item.year }}" tabindex="-1"
       {% if pg.manuscripts contains item %}data-manuscript{% endif %}
       data-roles="{{ item.author_roles | join: ' ' }}" data-area="{{ item.area | escape }}">
       <div class="paper-body">

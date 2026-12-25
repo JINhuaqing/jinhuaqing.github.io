@@ -1,0 +1,62 @@
+{% assign news = site.data.news %}
+{% assign events = news.items | concat: site.data.talks %}
+{% assign curated = news.items | map: 'paper' %}
+{% for candidate in pg.news_candidates %}
+  {% unless curated contains candidate.paper %}
+    {% assign events = events | push: candidate %}
+  {% endunless %}
+{% endfor %}
+{% assign events = events | sort_natural: 'date' | reverse %}
+{% assign today = site.time | date: '%Y-%m-%d' %}
+{% assign shown = 0 %}
+{% capture rows %}
+  {% for event in events %}
+    {% assign category = event.category | default: 'talk' %}
+    {% unless news.enabled contains category %}{% continue %}{% endunless %}
+    {% if event.published == false %}{% continue %}{% endif %}
+    {% if page.home and event.featured != true %}{% continue %}{% endif %}
+    {% assign stamp = event.date | append: '' %}
+    {% if stamp == empty or stamp > today %}{% continue %}{% endif %}
+
+    {% assign url = event.url %}
+    {% assign text = event.en %}
+    {% if event.paper %}
+      {% assign paper = papers | where: 'id', event.paper | first %}
+      {% unless paper %}{% continue %}{% endunless %}
+      {% assign text = text | default: paper.title %}
+      {% unless url %}{% assign url = '/publications/#' | append: paper.id %}{% endunless %}
+    {% elsif category == 'talk' %}
+      {% assign text = event.venue %}
+      {% if zh %}{% assign text = event.venue_zh | default: text %}{% endif %}
+      {% unless url %}{% capture url %}/talks/#{% include talk_id.html talk=event %}{% endcapture %}{% endunless %}
+    {% endif %}
+    {% if zh %}{% assign text = event.zh | default: text %}{% endif %}
+    {% assign label = news.labels[category] %}
+    <li class="news-item">
+      <time datetime="{{ stamp }}">{{ stamp | slice: 0, 7 | replace: '-', '.' }}</time>
+      <span class="news-category">{% if zh %}{{ label.zh }}{% else %}{{ label.en }}{% endif %}</span>
+      <div class="news-text">
+        {% if url %}<a href="{{ url | relative_url | escape }}"><span>{% endif %}
+        {% if category == 'accepted' %}
+          {% if zh %}《{{ text | escape_once }}》获 <em>{{ event.journal | escape }}</em> 接收
+          {% else %}{{ text | escape_once }} — accepted by <em>{{ event.journal | escape }}</em>{% endif %}
+        {% else %}{{ text | escape_once }}{% endif %}
+        {% if url %}</span><span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    </li>
+    {% assign shown = shown | plus: 1 %}
+    {% if page.home and shown == 5 %}{% break %}{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if shown > 0 %}
+  <section class="news">
+    {% if page.home %}
+      <div class="section-heading">
+        <h2>{% if zh %}动态{% else %}News{% endif %}</h2>
+        {% if zh %}<a href="{{ '/zh/news/' | relative_url }}">查看全部 ↗</a>
+        {% else %}<a href="{{ '/news/' | relative_url }}">View all ↗</a>{% endif %}
+      </div>
+    {% endif %}
+    <ol>{{ rows }}</ol>
+  </section>
+{% endif %}

@@ -1,0 +1,138 @@
+# One entry per appearance. See README.md for dates and optional resources.
+- title: 'From Brain Signals to Brain Function Mechanisms: Modeling Neurodegenerative Diseases'
+  date: 2026-12
+  venue: Beijing Anzhen Hospital
+  venue_zh: 北京安贞医院
+  featured: true
+  location: Beijing, China
+  language: Chinese
+
+- title: 'From Brain Signals to Brain Function Mechanisms: Modeling Neurodegenerative Diseases'
+  date: 2026-11
+  venue: Tianjin Huanhu Hospital
+  venue_zh: 天津市环湖医院
+  location: Tianjin, China
+  language: Chinese
+
+- title: 'Statistical Inference for Spectral Graph Models of Brain Activities: From Static to Time-Varying Parameters'
+  date: 2026-11
+  venue: Academy of Mathematics and Systems Science, Chinese Academy of Sciences
+  venue_zh: 中国科学院数学与系统科学研究院
+  location: Beijing, China
+  language: Chinese
+
+- title: 'Bayesian Adaptive Designs in the Era of Precision Medicine: Covariate-Driven Dynamic Borrowing of Historical Information'
+  date: 2026-08
+  venue: Biostatistics Conference
+  venue_zh: 生物统计学会议（呼和浩特）
+  location: Hohhot, China
+  language: Chinese
+
+- title: Matrix Completion with Covariate Information and Informative Missingness
+  date: 2026-07
+  venue: International Biometric Conference
+  venue_zh: 国际生物统计学大会（首尔）
+  location: Seoul, South Korea
+
+- title: Bayesian Inference of a Spectral Graph Model for Brain Oscillations
+  date: 2026-07
+  venue: EAC-ISBA Conference
+  venue_zh: EAC-ISBA 会议（昆明）
+  location: Kunming, China
+
+- title: Bayesian Inference of a Spectral Graph Model for Brain Oscillations
+  date: 2026-07
+  venue: Joint Conference of Statistics and Data Science
+  venue_zh: 统计与数据科学联合会议（贵阳）
+  location: Guiyang, China
+  language: Chinese
+
+- title: Conformal Inference for Minority Subgroups via Cross-Group Borrowing
+  date: 2026-06
+  venue: Annual Meeting of the Multivariate Analysis Applications Committee and Jiuzhang International Conference on Applied Statistics
+  venue_zh: 多元分析应用专业委员会年会暨九章应用统计国际会议（兰州）
+  location: Lanzhou, China
+  language: Chinese
+
+- title: Conformal Inference for Minority Subgroups via Cross-Group Borrowing
+  date: 2026-05
+  venue: International Conference on Frontiers of Data Science
+  venue_zh: 数据科学前沿国际会议（杭州）
+  location: Hangzhou, China
+  language: Chinese
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2026-06
+  venue: Shanghai Institute for Mathematics and Interdisciplinary Sciences
+  venue_zh: 上海数学与交叉学科研究院
+  language: Chinese
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2026-06
+  venue: Institute of Mathematical Statistics New Researchers Conference
+  venue_zh: IMS 新研究者会议（香港）
+  location: Hong Kong, China
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2025-11
+  venue: School of Mathematical Sciences, Tongji University
+  venue_zh: 同济大学数学科学学院
+  language: Chinese
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2025-11
+  venue: School of Statistics, East China Normal University
+  venue_zh: 华东师范大学统计学院
+  language: Chinese
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2025-11
+  venue: School of Aerospace Engineering, Tsinghua University
+  venue_zh: 清华大学航天航空学院
+  language: Chinese
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2024-12
+  venue: Department of Biostatistics, University of Florida
+  venue_zh: 佛罗里达大学生物统计系
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2024-12
+  venue: Department of Statistics and Data Science, Tsinghua University
+  venue_zh: 清华大学统计与数据科学系
+  online: true
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2024-11
+  venue: Department of Statistics and Data Science, Southern University of Science and Technology
+  venue_zh: 南方科技大学统计与数据科学系
+  online: true
+
+- title: Statistical Methods for MEG Data Analysis in Alzheimer’s Disease
+  date: 2024-10
+  venue: School of Data Science, The Chinese University of Hong Kong, Shenzhen
+  venue_zh: 香港中文大学（深圳）数据科学学院
+  online: true
+
+- title: Bayesian Adaptive Designs with Covariate-based Information Borrowing for Clinical Trials
+  date: 2025-11
+  venue: RWE and AI Driven Clinical Research Workshop
+  venue_zh: 真实世界证据与人工智能驱动的临床研究研讨会
+  language: Chinese
+
+- title: Multivariate Conformal Prediction for Brain Volumetry From Accelerated MRI
+  date: 2025-10
+  venue: 2025 X-AGI Conference and the 18th China-R Conference
+  venue_zh: 2025 X-AGI 大会暨第十八届中国 R 语言会议
+  language: Chinese
+
+- title: 'Advancing Clinical Trials with Bayesian Methods: From Phase I to Adaptive Phase III Designs'
+  date: 2024-12
+  venue: Department of Biostatistics and Health Data Science at IUI
+  venue_zh: IUI 生物统计与健康数据科学系
+
+- title: Bayesian Enhancement Two-Stage Design With Error Control for Phase II Clinical Trials
+  date: 2020-05
+  venue: Annual Meeting of the Society for Clinical Trials
+  venue_zh: 临床试验学会年会
+  online: true

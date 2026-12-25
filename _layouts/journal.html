@@ -8,7 +8,10 @@
   {% include seo.html %}
   <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/journal.css' | relative_url }}">
-  {% if page.directory %}<script defer src="{{ '/assets/js/publications.js' | relative_url }}"></script>{% endif %}
+  {% if page.directory %}
+    <link rel="stylesheet" href="{{ '/assets/css/research-timeline.css' | relative_url }}">
+    <script type="module" src="{{ '/assets/js/publications.js' | relative_url }}"></script>
+  {% endif %}
 </head>
 <body data-page="{{ page.url | escape }}">
   {% if page.lang == 'zh-CN' %}{% assign zh = true %}{% endif %}
@@ -34,17 +37,29 @@
     </button>
   </header>
   <main id="main">
-    {% if page.home %}
+    {% if page.home or page.news_archive %}
       {% assign pg = site.data.publications_generated %}
       {% assign papers = pg.manuscripts %}
       {% for group in pg.publications %}{% assign papers = papers | concat: group.items %}{% endfor %}
+    {% endif %}
+    {% if page.home %}
       {% include introduction.html %}
     {% else %}
       <div class="section-heading">
         <h1>{{ page.title | escape }}</h1>
+        {% if page.news_archive %}
+          {% if zh %}<a hreflang="en" href="{{ '/news/' | relative_url }}">English ↗</a>
+          {% else %}<a hreflang="zh-CN" href="{{ '/zh/news/' | relative_url }}">中文 ↗</a>{% endif %}
+        {% endif %}
+        {% if page.talks %}
+          <select id="talk-year" aria-label="Filter talks by year" hidden>
+            <option value="">All years</option>
+          </select>
+        {% endif %}
         {% if page.directory %}<a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a>{% endif %}
       </div>
     {% endif %}
+    {% if page.home or page.news_archive %}{% include news.html %}{% endif %}
     <div class="{% if page.directory %}bibliography{% else %}prose{% endif %}">{{ content }}</div>
   </main>
   <footer>

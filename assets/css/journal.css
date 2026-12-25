@@ -91,6 +91,20 @@ main > .section-heading { margin-top: clamp(32px, 6vw, 72px); }
 .highlight strong { font: 400 clamp(1.08rem, 2.15vw, 1.48rem)/1.32 var(--serif); }
 .highlight span:last-child { color: inherit; font-size: 1.3rem; }
 .highlight:hover { color: var(--accent); text-decoration: none; }
+[data-page="/"] .news, [data-page="/zh/"] .news { margin-top: clamp(2.6rem, 5.5vw, 4rem); }
+.news ol { padding: 0; margin: 0; list-style: none; }
+.news-item {
+  display: grid; grid-template-columns: 6em 7em 1fr; gap: .5rem 1rem;
+  align-items: baseline; padding: 1.05rem 0; border-bottom: 1px solid var(--rule);
+  font-size: clamp(.94rem, 1.6vw, 1.08rem);
+}
+.news-item time { color: var(--soft); font-variant-numeric: tabular-nums; }
+.news-category { color: var(--accent); font-weight: 500; }
+.news-text { font: 400 clamp(1.1rem, 1.95vw, 1.35rem)/1.45 var(--serif); }
+.news-text:lang(zh-CN) { font-size: 1.1em; line-height: 1.65; }
+.news-text a { display: flex; align-items: baseline; gap: 1rem; color: inherit; }
+.news-text a:hover { color: var(--accent); }
+.news-text a [aria-hidden] { margin-left: auto; font-family: sans-serif; font-size: .9em; }
 .prose { color: var(--soft); font-size: clamp(1rem, 1.65vw, 1.15rem); line-height: 1.7; }
 .prose h2, .prose h3, .prose strong { color: var(--ink); }
 .prose > h2 { margin: 2em 0 .6em; padding-bottom: .45em; border-bottom: 1px solid; }
@@ -99,19 +113,81 @@ main > .section-heading { margin-top: clamp(32px, 6vw, 72px); }
 .prose ul { padding-left: 1.2em; }
 .prose li { margin-bottom: .65em; }
 .prose li::marker { color: var(--accent); }
+#talk-year { font-size: 1rem; cursor: pointer; }
+#talk-activity {
+  --heat-1: #bfd7cb; --heat-2: #85b09d; --heat-3: #4d8370; --heat-4: #205447;
+  border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums;
+}
+@media screen {
+  :root[data-theme="dark"] #talk-activity {
+    --heat-1: #416c60; --heat-2: #609883; --heat-3: #8cc7ae; --heat-4: #c2e7d1;
+  }
+}
+#talk-activity summary {
+  display: flex; align-items: center; width: 100%; padding: 1.15rem 0;
+  gap: .6rem; list-style: none; color: var(--soft);
+}
+#talk-activity summary::-webkit-details-marker { display: none; }
+#talk-activity summary span {
+  margin-right: auto; color: var(--ink); font: 400 clamp(1.5rem, 2.6vw, 1.9rem)/1.25 var(--serif);
+  letter-spacing: -.03em;
+}
+#talk-activity summary::after {
+  content: ""; border: .32em solid transparent; border-left-color: currentColor;
+}
+#talk-activity[open] summary::after { transform: rotate(90deg) translateX(.15em); }
+#talk-activity summary:hover { color: var(--accent); text-decoration: none; }
+#talk-activity table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+  font-size: clamp(.625rem, 2.85vw, .93rem); text-align: center;
+}
+#talk-activity th { font-weight: 400; padding: 0 0 .4rem; }
+#talk-activity th:first-child {
+  width: clamp(2.5rem, 9vw, 5.5rem); text-align: left; padding: 0;
+  font-size: clamp(.8rem, 3.6vw, 1rem); color: var(--ink);
+}
+#talk-activity td { padding: 0; height: clamp(2rem, 4vw, 2.55rem); color: var(--field-border); }
+#talk-activity [data-level="1"] { --heat: var(--heat-1); }
+#talk-activity [data-level="2"] { --heat: var(--heat-2); }
+#talk-activity [data-level="3"] { --heat: var(--heat-3); }
+#talk-activity [data-level="4"] { --heat: var(--heat-4); }
+#talk-activity button { display: grid; place-items: center; width: 100%; height: 100%; }
+#talk-activity button::before, .activity-key i {
+  content: ""; width: clamp(.95rem, 4.6vw, 1.85rem); aspect-ratio: 1;
+  background: var(--heat); border-radius: 3px;
+}
+#talk-activity button:hover::before, #talk-activity button[aria-pressed="true"]::before {
+  outline: 1.5px solid var(--ink); outline-offset: 2px;
+}
+.activity-key {
+  display: flex; align-items: center; gap: .32rem; font-size: .82rem;
+  padding: .85rem 0 1rem; min-height: 3.3rem;
+}
+.activity-key i { width: .82rem; border-radius: 2px; }
+.activity-readout { margin-right: auto; color: var(--ink); }
+#talk-list h2 {
+  font-size: clamp(1.55rem, 3vw, 2rem); color: var(--accent);
+  margin-top: 1.35em; padding-bottom: .5em; border-bottom: 1px solid var(--rule);
+}
 .talk { border-bottom: 1px solid var(--rule); }
-.talk summary {
+.talk > summary {
   width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem;
   padding: .95em 0; list-style: none; color: var(--ink); font: 400 1.25em/1.35 var(--serif);
 }
-.talk summary::-webkit-details-marker { display: none; }
-.talk summary::after {
+.talk > summary::-webkit-details-marker { display: none; }
+.talk > summary::after {
   content: ""; flex: none; width: .42em; height: .42em; margin: 0 .25em .2em 0;
   border: solid var(--accent); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
 }
-.talk[open] summary::after { transform: rotate(225deg); margin-block: .2em 0; }
-.talk summary:hover, .talk[open] summary { color: var(--accent); text-decoration: none; }
-.talk ul { margin-top: 0; }
+.talk[open] > summary::after { transform: rotate(225deg); margin-block: .2em 0; }
+.talk > summary:hover, .talk[open] > summary { color: var(--accent); text-decoration: none; }
+.talk ul { margin-top: 0; padding: 0; max-width: none; }
+.talk li { display: grid; grid-template-columns: 7em 1fr; gap: 0 1rem; }
+.talk time { color: var(--ink); font-variant-numeric: tabular-nums; }
+.talk-resources { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1.2rem; font-size: 1rem; }
+.talk-resources a { padding: .38rem 0; }
+.talk-abstract[open] { flex-basis: 100%; }
+.talk-abstract p { margin: .25rem 0; }
 [data-page="/team/"] .prose > h2 {
   font-size: clamp(1.65rem, 3.2vw, 2.15rem);
   color: var(--accent);
@@ -134,7 +210,7 @@ main > .section-heading { margin-top: clamp(32px, 6vw, 72px); }
 .scope button { color: var(--soft); padding: .45rem 0; border-bottom: 2px solid transparent; }
 .scope [aria-pressed=true] { color: var(--ink); font-weight: 600; border-color: var(--accent); }
 .fields { display: grid; grid-template-columns: 1fr auto auto auto; gap: .75rem; margin: 1.15rem 0 .8rem; }
-.fields select, .query { min-width: 0; height: 46px; padding: 0 .85rem; border: 1px solid var(--field-border); border-radius: 5px; background: var(--field); }
+.fields select, .query, #talk-year { min-width: 0; height: 46px; padding: 0 .85rem; border: 1px solid var(--field-border); border-radius: 5px; background: var(--field); }
 .fields select { cursor: pointer; }
 .query { display: flex; align-items: center; gap: .55rem; }
 .query input { width: 100%; min-width: 0; }
@@ -205,6 +281,10 @@ summary { width: fit-content; font-size: .95rem; }
   .mast nav { grid-column: 1 / -1; width: 100%; font-size: clamp(.79rem, 3.6vw, .98rem); gap: 0 .25rem; }
 }
 @media (max-width: 620px) {
+  .news-item { grid-template-columns: auto 1fr; gap: .3rem 1rem; }
+  .news-text { grid-column: 1 / -1; }
+  .talk li { grid-template-columns: 1fr; }
+  .talk-resources a { min-height: 44px; }
   .intro { grid-template-columns: 1fr; gap: 1.4rem; margin: 2rem 0 2.6rem; }
   .intro img { width: min(48%, 185px); margin: auto; }
   .intro { text-align: center; }

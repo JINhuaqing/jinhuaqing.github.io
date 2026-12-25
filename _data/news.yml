@@ -1,0 +1,44 @@
+# Editorial choices shared by /news/ and /zh/news/. See README.md.
+enabled: [accepted, paper, preprint, talk]
+labels:
+  accepted: { en: Accepted, zh: 论文接收 }
+  paper: { en: Paper, zh: 新论文 }
+  preprint: { en: Preprint, zh: 预印本 }
+  talk: { en: Talk, zh: 学术报告 }
+  award: { en: Award, zh: 获奖 }
+  recruitment: { en: Recruitment, zh: 招生 }
+  event: { en: Event, zh: 学术活动 }
+
+# A curated paper entry replaces its automatic candidate. Dates are announcement dates.
+items:
+  - paper: tan2026dynamic
+    date: "2026-12-21"
+    category: preprint
+    zh: 动态流形学习
+    featured: true
+
+  - paper: jin2026uncertainty
+    date: "2026-12-17"
+    category: preprint
+    zh: 基于多元保形预测的脑体积指标不确定性推断
+    featured: true
+
+  - paper: zhang2026radish
+    date: "2026-11"
+    category: preprint
+    zh: "RADISH：借用历史对照信息的稳健协变量自适应试验设计"
+    featured: true
+
+  - paper: cai2027conformal
+    date: "2026-11"
+    category: accepted
+    journal: Biometrics
+    zh: 用于个体治疗效应估计与推断的保形扩散模型
+    featured: true
+
+  - paper: jin2025high
+    date: "2025-11"
+    category: accepted
+    journal: Biostatistics
+    zh: 函数型回归的高维推断及其在阿尔茨海默病脑磁图研究中的应用
+    featured: true

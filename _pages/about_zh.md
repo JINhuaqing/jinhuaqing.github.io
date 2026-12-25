@@ -9,15 +9,6 @@ intro: 我的研究结合贝叶斯统计与机器学习，探索脑科学和临�
 modified: 2026-11-21
 ---
 
-## 动态
-
-* 2026-11：论文《*Conformal Diffusion Models for Individual Treatment Effect Estimation and Inference*》已被 ***Biometrics*** 接收发表。
-
-* 2025-11：论文《*High-dimensional inference for functional regression with an application to the Alzheimer's disease magnetoencephalography study*》已被 ***Biostatistics*** 接收发表。
-
-* 2025-09：我加入清华大学统计与数据科学系，任长聘教轨助理教授。
-
-
 ## 研究方向
 
 **方法：** 贝叶斯方法、高维统计、变点检测、深度生成模型、机器学习、共形预测。

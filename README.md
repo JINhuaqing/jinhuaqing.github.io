@@ -47,20 +47,54 @@ This repository follows the usual **user site** pattern: **`username.github.io`*
 
 The workflow [`.github/workflows/jekyll.yml`](.github/workflows/jekyll.yml) runs on pushes and pull requests: it installs Ruby and Python, runs `python scripts/bib_to_jekyll.py` after `pip install`, checks that [`_data/publications_generated.yml`](_data/publications_generated.yml) matches the committed file (`git diff --exit-code`), then runs `bundle exec jekyll build`. A failing workflow means the site would not build cleanly; fix errors before merging.
 
-## Talks
+## News
 
-Edit [`_pages/talks.md`](_pages/talks.md) directly. Add a new talk after the closing `---` of the front matter, keeping the blank lines around the list.
+The English and Chinese homepages show the five most recent eligible entries marked `featured: true`. [News](/news/) and its [Chinese edition](/zh/news/) show the full history, including unfeatured entries. Dates, categories and destinations are shared. Future dates are excluded at build time and become eligible at the first build on or after the date.
 
-```html
-<details class="talk" markdown="1">
-<summary>Talk title</summary>
+- **Talks** come directly from [`_data/talks.yml`](_data/talks.yml). Add `featured: true` to an appearance to nominate it for the homepage. Set `venue_zh` for a Chinese venue name. Use `published: false` to omit the appearance from News only.
+- **Papers and preprints** become candidates automatically with `make pubs`. Dates use the available BibTeX year and month or the month encoded in an arXiv preprint ID. Manuscripts without a public link stay hidden. Do not edit generated candidates.
+- **Editorial choices** go in [`_data/news.yml`](_data/news.yml). Add an entry to `items` with the citation key, category (`paper`, `preprint` or `accepted`), date and featured flag. It replaces the automatic candidate for that paper. For acceptance, supply the confirmed acceptance date and journal. To keep both a preprint and its later acceptance, list both events. Use `published: false` to suppress a candidate completely.
 
-- Conference or institution, City, Country, YYYY-MM
-
-</details>
+```yaml
+  - paper: cai2027conformal
+    category: accepted
+    date: "2026-11"
+    journal: Biometrics
+    featured: true
 ```
 
-For a repeat talk, add a bullet under its existing title. Put the newest appearance first and move the block so that titles are ordered by their most recent appearance. The page follows the file order. No `make pubs` step is needed for talks.
+Paper titles and links default to the Publications entry. Supply optional `en`, `zh` or `url` overrides. To enable manual news later, add the desired category (`award`, `recruitment` or `event`) to `enabled` and append a bilingual item:
+
+```yaml
+  - category: event
+    date: "2026-12"
+    en: Research workshop
+    zh: 学术研讨会
+    url: https://example.org/workshop
+    featured: false
+```
+
+## Talks
+
+Add one entry per appearance anywhere in [`_data/talks.yml`](_data/talks.yml). Only `title`, `date` and `venue` are required. Quote titles containing a colon. No HTML or `make pubs` step is needed.
+
+```yaml
+- title: "Dynamic Manifold Learning"
+  date: "2026-12"
+  venue: Conference Name
+  location: Beijing, China
+  language: Chinese
+  slides: /files/slides/example.pdf
+  video: https://example.org/video
+  abstract: >-
+    Write a short description of the talk here.
+```
+
+Use `online: true` for a remote presentation. Put slide files in `files/slides/` or supply a public URL. Use `abstract` for expandable text or `abstract_url` for a link. Omit resources that are unavailable.
+
+Dates use Beijing time. A day (`YYYY-MM-DD`) stays upcoming through that day. A month (`YYYY-MM`) stays upcoming until the month begins. Give the exact day for a scheduled talk later this month.
+
+Repeat the same title for each venue. The page filters appearances by year, separates upcoming and past dates, then groups identical titles within each section. Both groups and appearances are ordered newest first. Empty sections are hidden.
 
 ## Publications (BibTeX)
 

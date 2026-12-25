@@ -23,7 +23,7 @@ manuscripts:
   title: Conformal Inference for Minority Subgroups via Cross-Group Borrowing
   title_url: null
   year: '2026'
-  area: Statistical methodology
+  area: Statistical methods
   home_label: '2026'
   abstract: ''
   brief: false
@@ -55,7 +55,7 @@ manuscripts:
   title: Dynamic Manifold Learning
   title_url: https://arxiv.org/abs/2612.33898
   year: '2026'
-  area: Statistical methodology
+  area: Statistical methods
   home_label: '2026'
   abstract: Dynamic manifold learning models how the low-dimensional structure of multichannel signals changes over time or frequency. In an analysis of MEG recordings, the method identified frequency bands and brain regions that helped distinguish participants with Alzheimer’s disease from cognitively normal controls.
   brief: true
@@ -177,7 +177,7 @@ publications:
       url: https://github.com/JINhuaqing/TVDN
     - label: DOI
       url: https://doi.org/10.1016/j.neuroimage.2022.119131
-- title: Statistical methodology
+- title: Statistical methods
   items:
   - id: cai2027conformal
     authors_html: Cai, H.<sup>+</sup>, <strong>Jin, H.</strong><sup>+</sup>, Li, L.<sup>*</sup>
@@ -186,7 +186,7 @@ publications:
     title: Conformal Diffusion Models for Individual Treatment Effect Estimation and Inference
     title_url: https://arxiv.org/abs/2408.01582
     year: '2027'
-    area: Statistical methodology
+    area: Statistical methods
     home_label: Biometrics
     abstract: We use diffusion models to estimate potential outcome distributions from observational data. Conformal inference then yields intervals for individual treatment effects. The method uses propensity scores and local covariate information to account for distribution shifts.
     brief: true
@@ -203,7 +203,7 @@ publications:
     title: Bayesian hierarchical model for change point detection in multivariate sequences
     title_url: /files/2022_Technometrics_Mulseq.pdf
     year: '2022'
-    area: Statistical methodology
+    area: Statistical methods
     home_label: Technometrics · 2022
     abstract: An algorithm for anomaly detection on the wind power generation system.
     brief: false
@@ -224,7 +224,7 @@ publications:
     title: Matrix completion with covariate information and informative missingness
     title_url: /files/2022_JMLR_MNAR.pdf
     year: '2022'
-    area: Statistical methodology
+    area: Statistical methods
     home_label: Journal of Machine Learning Research · 2022
     abstract: Study the matrix completion problem with informative missing and covariates under the high-dimensional setting.
     brief: false
@@ -476,3 +476,77 @@ publications:
       url: /files/2020_SII_MCPT.pdf
     - label: DOI
       url: https://doi.org/10.4310/SII.2020.v13.n2.a9
+news_candidates:
+- paper: zhang2026radish
+  category: preprint
+  date: 2026-11
+- paper: jin2026conformal
+  category: preprint
+  date: '2026'
+  published: false
+- paper: jin2026uncertainty
+  category: preprint
+  date: 2026-12
+- paper: tan2026dynamic
+  category: preprint
+  date: 2026-12
+- paper: jin2025high
+  category: paper
+  date: 2025-12
+- paper: jin2024bayesian
+  category: paper
+  date: 2024-10
+- paper: jin2023dynamic
+  category: paper
+  date: '2023'
+- paper: jin2023bayesian1
+  category: paper
+  date: '2023'
+- paper: jiang2022time
+  category: paper
+  date: '2022'
+- paper: cai2027conformal
+  category: paper
+  date: '2027'
+- paper: jin2022bayesian
+  category: paper
+  date: '2022'
+- paper: jin2022matrix
+  category: paper
+  date: '2022'
+- paper: jin2023bayesian
+  category: paper
+  date: '2023'
+- paper: jin2023time
+  category: paper
+  date: '2023'
+- paper: jin2022cfo
+  category: paper
+  date: '2022'
+- paper: jin2022approximate
+  category: paper
+  date: '2022'
+- paper: jin2021unit
+  category: paper
+  date: '2021'
+- paper: jin2020bayesian
+  category: paper
+  date: '2020'
+- paper: wang2023two
+  category: paper
+  date: '2023'
+- paper: du2022deep
+  category: paper
+  date: '2022'
+- paper: zhang2021efficacy
+  category: paper
+  date: '2021'
+- paper: yin2020statistical
+  category: paper
+  date: '2020'
+- paper: yin2020comparison
+  category: paper
+  date: '2020'
+- paper: lam2020variable
+  category: paper
+  date: '2020'

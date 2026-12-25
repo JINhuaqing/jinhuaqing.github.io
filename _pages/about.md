@@ -12,15 +12,6 @@ redirect_from:
 modified: 2026-11-21
 ---
 
-## News
-
-* 2026-11: Our paper "Conformal Diffusion Models for Individual Treatment Effect Estimation and Inference" has been accepted for publication in ***Biometrics***.
-
-* 2025-11: Our paper "_High-dimensional inference for functional regression with an application to the Alzheimer's disease magnetoencephalography study_" has been accepted for publication in ***Biostatistics***.
-
-* 2025-09: I joined the Department of Statistics and Data Science at Tsinghua University as a tenure-track assistant professor.
-
-
 ## Research interests
 
 **Methodologies:** Bayesian methods, high-dimensional statistics, change-point detection, deep generative models, conformal prediction.

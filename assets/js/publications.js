@@ -1,3 +1,5 @@
+import { initTimeline } from './research-timeline.js';
+
 (() => {
   const form = document.querySelector('#filters');
   if (!form) return;
@@ -13,34 +15,45 @@
     node,
     text: normalize([...node.querySelectorAll('.byline, h2, .authors, .venue, .abstract p, textarea')]
       .map(element => element.textContent).join(' ')),
-    roles: node.dataset.roles.split(' '),
+    year: node.dataset.year,
+    area: node.dataset.area,
+    roles: node.dataset.roles ? node.dataset.roles.split(' ') : ['other'],
     manuscript: node.hasAttribute('data-manuscript')
   }));
-  let manuscriptsOnly = false;
-  let list = papers;
+  let activeScope;
+  let list;
 
   function filter() {
     const keywords = normalize(q.value.trim()).split(/\s+/);
     let total = 0;
-    for (const { node, text, roles } of list) {
-      node.hidden = (year.value && node.dataset.year !== year.value)
-        || (area.value && node.dataset.area !== area.value)
-        || (authorship.value && !roles.includes(authorship.value))
-        || !keywords.every(word => text.includes(word));
-      if (!node.hidden) total++;
+    let manuscripts = 0;
+    for (const paper of list) {
+      paper.node.hidden = (year.value && paper.year !== year.value)
+        || (area.value && paper.area !== area.value)
+        || (authorship.value && !paper.roles.includes(authorship.value))
+        || !keywords.every(word => paper.text.includes(word));
+      if (!paper.node.hidden) {
+        total++;
+        if (paper.manuscript) manuscripts++;
+      }
     }
-    count.textContent = total + ' of ' + list.length + (manuscriptsOnly ? ' manuscripts' : ' publications');
+    count.textContent = activeScope === 'combined'
+      ? `${total} results · ${total - manuscripts} published · ${manuscripts} manuscript${manuscripts === 1 ? '' : 's'}`
+      : total + ' of ' + list.length + (activeScope === 'manuscripts' ? ' manuscripts' : ' publications');
     empty.hidden = total !== 0;
-    clear.disabled = !(q.value || year.value || area.value || authorship.value);
+    clear.disabled = !(q.value || year.value || area.value || authorship.value || activeScope === 'combined');
   }
 
   function setScope(scope) {
-    manuscriptsOnly = scope === 'manuscripts';
-    scopes.forEach(button => button.setAttribute('aria-pressed', button.dataset.scope === scope));
-    list.forEach(({ node }) => { node.hidden = true; });
-    list = papers.filter(paper => paper.manuscript === manuscriptsOnly);
+    activeScope = scope;
+    scopes.forEach(button => {
+      button.hidden = button.dataset.scope === 'combined' && scope !== 'combined';
+      button.setAttribute('aria-pressed', button.dataset.scope === scope);
+    });
+    list = papers.filter(paper => scope === 'combined' || paper.manuscript === (scope === 'manuscripts'));
+    papers.forEach(({ node }) => { node.hidden = true; });
     for (const field of [year, area]) {
-      const available = new Set(list.map(paper => paper.node.dataset[field.name]));
+      const available = new Set(list.map(paper => paper[field.name]));
       for (const option of field.options) {
         option.hidden = option.disabled = !!option.value && !available.has(option.value);
       }
@@ -48,25 +61,52 @@
     }
     filter();
   }
+
   function switchList(scope) {
     setScope(scope);
-    history.replaceState(null, '', location.pathname + location.search + (manuscriptsOnly ? '#manuscripts' : ''));
+    history.replaceState(null, '', location.pathname + location.search + (scope === 'manuscripts' ? '#manuscripts' : ''));
   }
+
+  // A plot selection can include both kinds of papers, unlike the two regular tabs.
+  function showResults({ scope, field, value }) {
+    form.reset();
+    if (field) {
+      const matches = papers.filter(p => field === 'authorship' ? p.roles.includes(value) : p[field] === value);
+      scope = matches.some(p => p.manuscript)
+        ? (matches.some(p => !p.manuscript) ? 'combined' : 'manuscripts')
+        : 'all';
+      form.elements[field].value = value;
+    }
+    switchList(scope);
+    form.focus({ preventScroll: true });
+    form.scrollIntoView({ block: 'start' });
+  }
+
+  function showPaper(paper) {
+    form.reset();
+    setScope(paper.manuscript ? 'manuscripts' : 'all');
+    history.replaceState(null, '', '#' + paper.node.id);
+    paper.node.focus({ preventScroll: true });
+    paper.node.scrollIntoView({ block: 'start' });
+  }
+
   scopes.forEach(button => button.addEventListener('click', () => switchList(button.dataset.scope)));
   form.addEventListener('input', filter);
   form.addEventListener('submit', event => event.preventDefault());
   clear.addEventListener('click', () => {
     form.reset();
-    filter();
+    if (activeScope === 'combined') switchList('all');
+    else filter();
     q.focus();
   });
   form.hidden = false;
   function syncScope() {
     const id = location.hash.slice(1);
-    const target = document.getElementById(id);
-    const manuscript = id === 'manuscripts' || id === 'manuscript' || target?.hasAttribute('data-manuscript');
-    setScope(manuscript ? 'manuscripts' : 'all');
+    const paper = papers.find(p => p.node.id === id);
+    if (paper) showPaper(paper);
+    else setScope(id === 'manuscripts' || id === 'manuscript' ? 'manuscripts' : 'all');
   }
+  initTimeline(papers, showResults, showPaper);
   window.addEventListener('hashchange', syncScope);
   syncScope();
 

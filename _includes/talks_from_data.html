@@ -1,0 +1,52 @@
+<details id="talk-activity" open hidden>
+  <summary><span>Talk Activity</span>Calendar</summary>
+  <table aria-label="Talks per month">
+    <thead>
+      <tr>
+        <th scope="col" aria-label="Year"></th>
+        {% assign months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec" | split: " " %}
+        {% for month in months %}<th scope="col">{{ month }}</th>{% endfor %}
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <div class="activity-key">
+    <span class="activity-readout"></span>
+    Less
+    {% for level in (1..4) %}<i data-level="{{ level }}" aria-hidden="true"></i>{% endfor %}
+    More
+  </div>
+</details>
+<div id="talk-list" data-timezone="{{ site.timezone | escape }}">
+  {% assign groups = site.data.talks | group_by: "title" %}
+  {% for group in groups %}
+    <details class="talk">
+      <summary>{{ group.name | escape }}</summary>
+      <ul>
+        {% for talk in group.items %}
+          <li id="{% include talk_id.html talk=talk %}">
+            <time datetime="{{ talk.date | escape }}">{{ talk.date | escape }}</time>
+            <div>
+              {{ talk.venue | escape }}{% if talk.location %}, {{ talk.location | escape }}{% endif %}{% if talk.language %} (in {{ talk.language | escape }}){% endif %}{% if talk.online %} · Online{% endif %}
+              {% if talk.slides or talk.video or talk.abstract or talk.abstract_url %}
+                <div class="talk-resources">
+                  {% if talk.slides %}<a href="{{ talk.slides | relative_url | escape }}">Slides ↗</a>{% endif %}
+                  {% if talk.video %}<a href="{{ talk.video | relative_url | escape }}">Video ↗</a>{% endif %}
+                  {% if talk.abstract_url %}
+                    <a href="{{ talk.abstract_url | relative_url | escape }}">Abstract ↗</a>
+                  {% elsif talk.abstract %}
+                    <details class="talk-abstract">
+                      <summary>Abstract</summary>
+                      <p>{{ talk.abstract | escape | newline_to_br }}</p>
+                    </details>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</div>
+<script defer src="{{ '/assets/js/talks.js' | relative_url }}"></script>

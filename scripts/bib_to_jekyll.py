@@ -205,6 +205,23 @@ def build_item(key: str, entries: dict[str, dict], overrides: dict, area: str) -
     }
 
 
+def news_candidate(item: dict, entry: dict, manuscript: bool) -> dict:
+    """Keep the precision of the source date. Acceptance is a separate editorial fact."""
+    year, month = chrono_key(entry)
+    url = item["title_url"] or ""
+    if manuscript:
+        arxiv = re.search(r"arxiv\.org/(?:abs|pdf)/(\d{2})(\d{2})\.", url)
+        if arxiv:
+            year, month = 2000 + int(arxiv[1]), int(arxiv[2])
+    date = str(year) if year else ""
+    if date and 1 <= month <= 12:
+        date += f"-{month:02d}"
+    news = {"paper": item["id"], "category": "preprint" if manuscript else "paper", "date": date}
+    if manuscript and not url:
+        news["published"] = False
+    return news
+
+
 def main() -> None:
     entries = load_all_entries()
     with open(DATA / "pub_categories.yml", encoding="utf-8") as f:
@@ -236,7 +253,10 @@ def main() -> None:
     missing = set(cats.get("selected", [])) - ids
     if missing:
         raise ValueError(f"Unknown selected papers: {sorted(missing)}")
-    out_doc = {"manuscripts": manuscripts, "publications": pub_sections}
+    candidates = [news_candidate(item, entries[item["id"]], True) for item in manuscripts]
+    for group in pub_sections:
+        candidates.extend(news_candidate(item, entries[item["id"]], False) for item in group["items"])
+    out_doc = {"manuscripts": manuscripts, "publications": pub_sections, "news_candidates": candidates}
     with open(OUT, "w", encoding="utf-8") as f:
         yaml.dump(
             out_doc,

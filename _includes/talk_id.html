@@ -1,0 +1,2 @@
+{%- capture key -%}{{ include.talk.date }}-{{ include.talk.venue }}-{{ include.talk.title }}{%- endcapture -%}
+talk-{{- key | slugify -}}
