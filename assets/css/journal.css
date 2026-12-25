@@ -203,7 +203,6 @@ main > .section-heading { margin-top: clamp(32px, 6vw, 72px); }
 .prose .archive__item-title { font-size: 1.2rem; margin: 1rem 0; }
 .prose .archive__item-title a { color: inherit; }
 .prose iframe { max-width: 100%; }
-#clustrmaps-widget-v2 { margin: 3em auto 0; }
 
 #filters { margin: 1.7rem 0 .25rem; }
 .scope, .fields, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; }

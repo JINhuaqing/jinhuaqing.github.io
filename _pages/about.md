@@ -44,6 +44,3 @@ I obtained my PhD in statistics under Dr. [Fei Jiang](https://jianglab.ucsf.edu/
 * Hong Kong PhD Fellowship, 2018, University Grants Committee, HK
 * Finalist, SCT Thomas Chalmers Student Scholarship, 2020, Society for Clinical Trials
 * Hung Hing Ying Scholarship, 2020–2022, The University of Hong Kong
-
-
-<script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=YD-xsuqtgbR5Opk1qnMnnTE5uqO1LZA-btlGEZfmoRA&cl=ffffff&w=a"></script>
